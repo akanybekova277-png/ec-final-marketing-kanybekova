@@ -1,16 +1,40 @@
-# React + Vite
+# Сайт направления «Маркетинг» — Инженерный колледж
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Тема: Тема 5 — Направление «Маркетинг» (Marketing)
+Сайт: (ссылка появится после деплоя)
 
-Currently, two official plugins are available:
+Сайт для абитуриентов и их родителей: чему учат на направлении «Маркетинг», кем можно стать после выпуска, какие кейсы делают студенты.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Команда
+- Aielina Kanybekova (SE 2) — весь проект
 
-## React Compiler
+## Что умеет сайт
+Страницы:
+- Главная
+- О направлении
+- Учебный план
+- Преподаватели
+- Карьера
+- Проекты студентов
+- Кейсы
+- Новости и страница одной новости
+- Контакты
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Функции:
+- Анимированные счётчики
+- Фильтр проектов / новостей по категории
+- FAQ-аккордеон
+- Форма вопроса с проверкой полей
 
-## Expanding the ESLint configuration
+## Технологии
+React, Vite, React Router
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Как запустить
+npm install
+npm run dev
+
+## Скриншоты
+(добавлю позже: компьютер + телефон)
+
+## Использование AI
+(заполню в процессе работы)
