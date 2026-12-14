@@ -5,17 +5,19 @@ import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
   projectCategories, projects, skills, stats, steps, teachers,
 } from './data.js'
+import { useLang } from './LanguageContext.jsx'
 
 function NewsCard({ item }) {
+  const { t } = useLang()
   return (
     <Link to={`/news/${item.id}`} className="card news-card">
       <div className="news-meta">
         <span className="tag">{item.category}</span>
-        <time dateTime={item.date}>{formatDate(item.date)}</time>
+        <time dateTime={item.date}>{formatDate(item.date, t.locale)}</time>
       </div>
       <h3>{item.title}</h3>
       <p>{item.excerpt}</p>
-      <span className="more">Читать →</span>
+      <span className="more">{t.common.readMore}</span>
     </Link>
   )
 }
@@ -38,26 +40,24 @@ function ProjectCard({ p }) {
 const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date))
 
 export function Home() {
+  const { t } = useLang()
   return (
     <>
       <section className="hero">
         <div className="container hero-inner">
           <div>
-            <span className="eyebrow">Направление «Маркетинг»</span>
-            <h1>Научись продвигать <span className="accent">то, во что веришь</span></h1>
-            <p className="lead">
-              Учим маркетингу на реальных проектах: от первого поста в соцсетях до стратегии бренда.
-              Практика в компаниях, портфолио к выпуску и востребованная профессия.
-            </p>
+            <span className="eyebrow">{t.home.eyebrow}</span>
+            <h1>{t.home.title} <span className="accent">{t.home.titleAccent}</span></h1>
+            <p className="lead">{t.home.lead}</p>
             <div className="hero-actions">
-              <Link to="/contacts" className="btn">Задать вопрос</Link>
-              <Link to="/about" className="btn btn-outline">О направлении</Link>
+              <Link to="/contacts" className="btn">{t.common.askQuestion}</Link>
+              <Link to="/about" className="btn btn-outline">{t.nav.about}</Link>
             </div>
           </div>
           <div className="hero-visual" aria-hidden="true">
-            <div className="bubble b1">📈 +40% продаж</div>
-            <div className="bubble b2">❤️ 2 500 подписчиков</div>
-            <div className="bubble b3">🎯 180 заявок</div>
+            <div className="bubble b1">{t.home.bubbles[0]}</div>
+            <div className="bubble b2">{t.home.bubbles[1]}</div>
+            <div className="bubble b3">{t.home.bubbles[2]}</div>
             <div className="hero-circle">M</div>
           </div>
         </div>
@@ -76,7 +76,7 @@ export function Home() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Чему ты научишься</h2>
+          <h2 className="section-title">{t.home.skillsTitle}</h2>
           <div className="grid grid-3">
             {skills.map((s) => (
               <div key={s.title} className="card skill-card">
@@ -92,8 +92,8 @@ export function Home() {
       <section className="section alt">
         <div className="container">
           <div className="section-head">
-            <h2 className="section-title">Проекты студентов</h2>
-            <Link to="/projects" className="more">Все проекты →</Link>
+            <h2 className="section-title">{t.home.projectsTitle}</h2>
+            <Link to="/projects" className="more">{t.home.allProjects}</Link>
           </div>
           <div className="grid grid-3">
             {projects.slice(0, 3).map((p) => <ProjectCard key={p.title} p={p} />)}
@@ -104,8 +104,8 @@ export function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2 className="section-title">Новости</h2>
-            <Link to="/news" className="more">Все новости →</Link>
+            <h2 className="section-title">{t.home.newsTitle}</h2>
+            <Link to="/news" className="more">{t.home.allNews}</Link>
           </div>
           <div className="grid grid-3">
             {sortedNews.slice(0, 3).map((n) => <NewsCard key={n.id} item={n} />)}
@@ -115,7 +115,7 @@ export function Home() {
 
       <section className="section alt">
         <div className="container narrow">
-          <h2 className="section-title">Частые вопросы</h2>
+          <h2 className="section-title">{t.home.faqTitle}</h2>
           <Accordion items={faq} />
         </div>
       </section>
@@ -126,52 +126,38 @@ export function Home() {
 }
 
 export function About() {
+  const { t } = useLang()
   return (
     <>
-      <PageHeader
-        title="О направлении"
-        text="Маркетинг — это умение понять человека и предложить ему то, что действительно нужно."
-      />
+      <PageHeader title={t.about.title} text={t.about.text} />
       <section className="section">
         <div className="container two-col">
           <div>
-            <h2>Что такое маркетинг?</h2>
-            <p>
-              Маркетолог изучает рынок и покупателей, придумывает, как рассказать о продукте,
-              запускает рекламу и считает, что сработало. Эта профессия нужна любой компании:
-              от кофейни до IT-корпорации.
-            </p>
-            <p>
-              На направлении «Маркетинг» Инженерного колледжа мы соединяем креатив и точный расчёт.
-              Инженерный подход помогает студентам работать с данными, а творческие задачи —
-              находить нестандартные идеи.
-            </p>
+            <h2>{t.about.whatTitle}</h2>
+            <p>{t.about.whatText1}</p>
+            <p>{t.about.whatText2}</p>
           </div>
           <div className="card highlight">
-            <h3>Коротко о программе</h3>
+            <h3>{t.about.summaryTitle}</h3>
             <ul className="check-list">
-              <li>Срок обучения — 4 года (после 9 класса) или 3 года (после 11)</li>
-              <li>Очная форма обучения</li>
-              <li>Практика в компаниях-партнёрах</li>
-              <li>Портфолио из реальных проектов</li>
-              <li>Диплом о среднем профессиональном образовании</li>
+              {t.about.summary.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
         </div>
       </section>
       <section className="section alt">
         <div className="container">
-          <h2 className="section-title">Почему у нас</h2>
+          <h2 className="section-title">{t.about.whyTitle}</h2>
           <div className="grid grid-3">
-            <div className="card"><h3>Практики, а не теоретики</h3><p>Большинство преподавателей работают в маркетинге и приносят на занятия реальные задачи.</p></div>
-            <div className="card"><h3>Проекты с первого курса</h3><p>Студенты работают с настоящими клиентами: местным бизнесом, фестивалями, стартапами.</p></div>
-            <div className="card"><h3>Командная работа</h3><p>Как в настоящем агентстве: у каждого своя роль — аналитик, дизайнер, копирайтер, менеджер.</p></div>
+            {t.about.why.map((w) => (
+              <div key={w.title} className="card"><h3>{w.title}</h3><p>{w.text}</p></div>
+            ))}
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Навыки выпускника</h2>
+          <h2 className="section-title">{t.about.skillsTitle}</h2>
           <div className="grid grid-3">
             {skills.map((s) => (
               <div key={s.title} className="card skill-card">
@@ -189,9 +175,10 @@ export function About() {
 }
 
 export function Curriculum() {
+  const { t } = useLang()
   return (
     <>
-      <PageHeader title="Учебный план" text="Каждый год — новый уровень: от основ до собственного дипломного проекта." />
+      <PageHeader title={t.curriculum.title} text={t.curriculum.text} />
       <section className="section">
         <div className="container timeline">
           {curriculum.map((c, i) => (
@@ -216,18 +203,19 @@ export function Curriculum() {
 }
 
 export function Teachers() {
+  const { t } = useLang()
   return (
     <>
-      <PageHeader title="Преподаватели" text="Нас учат люди, которые каждый день работают в маркетинге." />
+      <PageHeader title={t.teachers.title} text={t.teachers.text} />
       <section className="section">
         <div className="container grid grid-3">
-          {teachers.map((t) => (
-            <div key={t.name} className="card teacher-card">
-              <div className="avatar">{t.initials}</div>
-              <h3>{t.name}</h3>
-              <div className="accent-text">{t.role}</div>
-              <p>{t.subjects}</p>
-              <p className="muted small">{t.exp}</p>
+          {teachers.map((teacher) => (
+            <div key={teacher.name} className="card teacher-card">
+              <div className="avatar">{teacher.initials}</div>
+              <h3>{teacher.name}</h3>
+              <div className="accent-text">{teacher.role}</div>
+              <p>{teacher.subjects}</p>
+              <p className="muted small">{teacher.exp}</p>
             </div>
           ))}
         </div>
@@ -237,12 +225,13 @@ export function Teachers() {
 }
 
 export function Career() {
+  const { t } = useLang()
   return (
     <>
-      <PageHeader title="Карьера" text="Кем можно работать после выпуска и как мы помогаем найти первую работу." />
+      <PageHeader title={t.career.title} text={t.career.text} />
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Профессии выпускников</h2>
+          <h2 className="section-title">{t.career.professionsTitle}</h2>
           <div className="grid grid-3">
             {careers.map((c) => (
               <div key={c.title} className="card career-card">
@@ -252,12 +241,12 @@ export function Career() {
               </div>
             ))}
           </div>
-          <p className="muted small note">Зарплаты указаны ориентировочно для начинающих специалистов.</p>
+          <p className="muted small note">{t.career.salaryNote}</p>
         </div>
       </section>
       <section className="section alt">
         <div className="container">
-          <h2 className="section-title">Путь к первой работе</h2>
+          <h2 className="section-title">{t.career.pathTitle}</h2>
           <div className="steps">
             {steps.map((s, i) => (
               <div key={s.title} className="step">
@@ -275,11 +264,12 @@ export function Career() {
 }
 
 export function Projects() {
+  const { t } = useLang()
   const [category, setCategory] = useState('Все')
   const list = category === 'Все' ? projects : projects.filter((p) => p.category === category)
   return (
     <>
-      <PageHeader title="Проекты студентов" text="Учебные и реальные проекты, которые студенты сделали за время обучения." />
+      <PageHeader title={t.projects.title} text={t.projects.text} />
       <section className="section">
         <div className="container">
           <Filter options={projectCategories} active={category} onChange={setCategory} />
@@ -293,22 +283,23 @@ export function Projects() {
 }
 
 export function Cases() {
+  const { t } = useLang()
   return (
     <>
-      <PageHeader title="Кейсы" text="Как студенты решали задачи реальных клиентов: проблема, решение, результат." />
+      <PageHeader title={t.cases.title} text={t.cases.text} />
       <section className="section">
         <div className="container case-list">
           {cases.map((c) => (
             <article key={c.title} className="card case-card">
-              <div className="muted small">Клиент: {c.client}</div>
+              <div className="muted small">{t.cases.client} {c.client}</div>
               <h2>{c.title}</h2>
               <div className="case-grid">
-                <div><h4>Задача</h4><p>{c.problem}</p></div>
-                <div><h4>Решение</h4><p>{c.solution}</p></div>
-                <div className="case-result"><h4>Результат</h4><p>{c.result}</p></div>
+                <div><h4>{t.cases.problem}</h4><p>{c.problem}</p></div>
+                <div><h4>{t.cases.solution}</h4><p>{c.solution}</p></div>
+                <div className="case-result"><h4>{t.cases.result}</h4><p>{c.result}</p></div>
               </div>
               <div className="tags">
-                {c.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                {c.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
               </div>
             </article>
           ))}
@@ -320,11 +311,12 @@ export function Cases() {
 }
 
 export function News() {
+  const { t } = useLang()
   const [category, setCategory] = useState('Все')
   const list = category === 'Все' ? sortedNews : sortedNews.filter((n) => n.category === category)
   return (
     <>
-      <PageHeader title="Новости" text="События, достижения студентов и информация о поступлении." />
+      <PageHeader title={t.news.title} text={t.news.text} />
       <section className="section">
         <div className="container">
           <Filter options={newsCategories} active={category} onChange={setCategory} />
@@ -338,6 +330,7 @@ export function News() {
 }
 
 export function NewsItem() {
+  const { t } = useLang()
   const { id } = useParams()
   const item = news.find((n) => n.id === id)
   if (!item) return <NotFound />
@@ -346,10 +339,10 @@ export function NewsItem() {
     <>
       <section className="page-header">
         <div className="container narrow">
-          <Link to="/news" className="back">← Все новости</Link>
+          <Link to="/news" className="back">{t.news.back}</Link>
           <div className="news-meta">
             <span className="tag">{item.category}</span>
-            <time dateTime={item.date}>{formatDate(item.date)}</time>
+            <time dateTime={item.date}>{formatDate(item.date, t.locale)}</time>
           </div>
           <h1>{item.title}</h1>
         </div>
@@ -361,7 +354,7 @@ export function NewsItem() {
       </section>
       <section className="section alt">
         <div className="container">
-          <h2 className="section-title">Другие новости</h2>
+          <h2 className="section-title">{t.news.other}</h2>
           <div className="grid grid-3">
             {others.map((n) => <NewsCard key={n.id} item={n} />)}
           </div>
@@ -373,17 +366,23 @@ export function NewsItem() {
 
 const emptyForm = { name: '', email: '', phone: '', topic: '', message: '' }
 
+// Запоминаем только, В КАКОМ поле ошибка (true). Сам текст ошибки берём
+// из словаря при выводе — так он сменится, если пользователь переключит язык.
 function validate(form) {
   const errors = {}
-  if (form.name.trim().length < 2) errors.name = 'Введите имя (минимум 2 буквы)'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Введите корректный email'
-  if (form.phone.trim() && !/^\+?[\d\s()-]{9,}$/.test(form.phone.trim())) errors.phone = 'Введите корректный номер телефона'
-  if (!form.topic) errors.topic = 'Выберите тему'
-  if (form.message.trim().length < 10) errors.message = 'Вопрос должен быть не короче 10 символов'
+  if (form.name.trim().length < 2) errors.name = true
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = true
+  if (form.phone.trim() && !/^\+?[\d\s()-]{9,}$/.test(form.phone.trim())) errors.phone = true
+  if (!form.topic) errors.topic = true
+  if (form.message.trim().length < 10) errors.message = true
   return errors
 }
 
+// Ключи тем: значение в форме не зависит от языка, меняется только подпись
+const topicKeys = ['admission', 'study', 'career', 'other']
+
 export function Contacts() {
+  const { t } = useLang()
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
@@ -404,62 +403,61 @@ export function Contacts() {
     }
   }
 
-  const field = (name, label, props = {}) => (
+  const field = (name, props = {}) => (
     <label className={errors[name] ? 'field has-error' : 'field'}>
-      <span>{label}</span>
+      <span>{t.contacts.form[name]}</span>
       <input name={name} value={form[name]} onChange={update} aria-invalid={!!errors[name]} {...props} />
-      {errors[name] && <small className="error">{errors[name]}</small>}
+      {errors[name] && <small className="error">{t.contacts.errors[name]}</small>}
     </label>
   )
 
   return (
     <>
-      <PageHeader title="Контакты" text="Задайте вопрос о поступлении или обучении — мы ответим." />
+      <PageHeader title={t.contacts.title} text={t.contacts.text} />
       <section className="section">
         <div className="container two-col">
           <div>
-            <h2>Как с нами связаться</h2>
+            <h2>{t.contacts.howTitle}</h2>
             <ul className="contact-list">
-              <li><strong>Адрес</strong>{contacts.address}</li>
-              <li><strong>Телефон</strong><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
-              <li><strong>Email</strong><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-              <li><strong>Приёмная комиссия</strong>{contacts.hours}</li>
+              <li><strong>{t.contacts.address}</strong>{contacts.address}</li>
+              <li><strong>{t.contacts.phone}</strong><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
+              <li><strong>{t.contacts.email}</strong><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+              <li><strong>{t.contacts.hours}</strong>{contacts.hours}</li>
             </ul>
             <Map />
-            <h3 className="faq-title">Частые вопросы</h3>
+            <h3 className="faq-title">{t.contacts.faqTitle}</h3>
             <Accordion items={faq} />
           </div>
           <div className="card form-card">
             {sent ? (
               <div className="success" role="status">
                 <div className="success-icon">✓</div>
-                <h3>Спасибо! Вопрос отправлен</h3>
-                <p>Мы ответим на указанный email в течение рабочего дня.</p>
-                <button className="btn" onClick={() => setSent(false)}>Задать ещё вопрос</button>
+                <h3>{t.contacts.success.title}</h3>
+                <p>{t.contacts.success.text}</p>
+                <button className="btn" onClick={() => setSent(false)}>{t.contacts.success.again}</button>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
-                <h3>Задать вопрос</h3>
-                {field('name', 'Имя *', { autoComplete: 'name' })}
-                {field('email', 'Email *', { type: 'email', autoComplete: 'email' })}
-                {field('phone', 'Телефон', { type: 'tel', autoComplete: 'tel', placeholder: '+996 ...' })}
+                <h3>{t.contacts.form.title}</h3>
+                {field('name', { autoComplete: 'name' })}
+                {field('email', { type: 'email', autoComplete: 'email' })}
+                {field('phone', { type: 'tel', autoComplete: 'tel', placeholder: '+996 ...' })}
                 <label className={errors.topic ? 'field has-error' : 'field'}>
-                  <span>Тема *</span>
+                  <span>{t.contacts.form.topic}</span>
                   <select name="topic" value={form.topic} onChange={update} aria-invalid={!!errors.topic}>
-                    <option value="">Выберите тему</option>
-                    <option>Поступление</option>
-                    <option>Учебный процесс</option>
-                    <option>Практика и карьера</option>
-                    <option>Другое</option>
+                    <option value="">{t.contacts.form.chooseTopic}</option>
+                    {topicKeys.map((key) => (
+                      <option key={key} value={key}>{t.contacts.topics[key]}</option>
+                    ))}
                   </select>
-                  {errors.topic && <small className="error">{errors.topic}</small>}
+                  {errors.topic && <small className="error">{t.contacts.errors.topic}</small>}
                 </label>
                 <label className={errors.message ? 'field has-error' : 'field'}>
-                  <span>Ваш вопрос *</span>
+                  <span>{t.contacts.form.message}</span>
                   <textarea name="message" rows="5" value={form.message} onChange={update} aria-invalid={!!errors.message} />
-                  {errors.message && <small className="error">{errors.message}</small>}
+                  {errors.message && <small className="error">{t.contacts.errors.message}</small>}
                 </label>
-                <button type="submit" className="btn btn-block">Отправить</button>
+                <button type="submit" className="btn btn-block">{t.contacts.form.submit}</button>
               </form>
             )}
           </div>
@@ -470,12 +468,13 @@ export function Contacts() {
 }
 
 export function NotFound() {
+  const { t } = useLang()
   return (
     <section className="section not-found">
       <div className="container narrow">
         <h1>404</h1>
-        <p>Такой страницы нет. Возможно, она переехала.</p>
-        <Link to="/" className="btn">На главную</Link>
+        <p>{t.notFound.text}</p>
+        <Link to="/" className="btn">{t.notFound.home}</Link>
       </div>
     </section>
   )

@@ -1,8 +1,9 @@
 // Весь контент сайта в одном месте. Люди, проекты и новости — демонстрационные,
 // их нужно заменить на реальные данные колледжа.
 
-export function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+// locale — язык даты, например 'ru-RU' или 'en-US' (берём из словаря: t.locale)
+export function formatDate(iso, locale = 'ru-RU') {
+  return new Date(iso).toLocaleDateString(locale,{ day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // TODO: заменить на реальные данные

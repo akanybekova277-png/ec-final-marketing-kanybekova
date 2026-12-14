@@ -1,22 +1,63 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { contacts } from './data.js'
+import { useLang } from './LanguageContext.jsx'
 
+// key — это ключ в словаре: текст ссылки берём из t.nav[key]
 const links = [
-  { to: '/', label: 'Главная' },
-  { to: '/about', label: 'О направлении' },
-  { to: '/curriculum', label: 'Учебный план' },
-  { to: '/teachers', label: 'Преподаватели' },
-  { to: '/career', label: 'Карьера' },
-  { to: '/projects', label: 'Проекты' },
-  { to: '/cases', label: 'Кейсы' },
-  { to: '/news', label: 'Новости' },
-  { to: '/contacts', label: 'Контакты' },
+  { to: '/', key: 'home' },
+  { to: '/about', key: 'about' },
+  { to: '/curriculum', key: 'curriculum' },
+  { to: '/teachers', key: 'teachers' },
+  { to: '/career', key: 'career' },
+  { to: '/projects', key: 'projects' },
+  { to: '/cases', key: 'cases' },
+  { to: '/news', key: 'news' },
+  { to: '/contacts', key: 'contacts' },
 ]
+
+// Кнопки переключателя: code — ключ в словаре, label — надпись на кнопке
+const languages = [
+  { code: 'ru', label: 'RU' },
+  { code: 'en', label: 'EN' },
+  { code: 'ky', label: 'KG' },
+]
+
+function LanguageSwitcher() {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div className="lang-switch" role="group" aria-label={t.header.language}>
+      {languages.map((l) => (
+        <button
+          key={l.code}
+          className={l.code === lang ? 'active' : ''}
+          aria-pressed={l.code === lang}
+          onClick={() => setLang(l.code)}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function Logo() {
+  const { t } = useLang()
+  return (
+    <>
+      <span className="logo-mark">M</span>
+      <span>
+        {t.header.brand}
+        <small>{t.header.college}</small>
+      </span>
+    </>
+  )
+}
 
 function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const { t } = useLang()
 
   // Прокручиваем страницу вверх при переходе
   useEffect(() => {
@@ -27,15 +68,11 @@ function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="logo">
-          <span className="logo-mark">M</span>
-          <span>
-            Маркетинг
-            <small>Инженерный колледж</small>
-          </span>
+          <Logo />
         </Link>
         <button
           className="burger"
-          aria-label="Меню"
+          aria-label={t.header.menu}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
@@ -44,9 +81,11 @@ function Header() {
         <nav className={open ? 'nav open' : 'nav'}>
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} onClick={() => setOpen(false)}>
-              {l.label}
+              {t.nav[l.key]}
             </NavLink>
           ))}
+          {/* Переключатель внутри nav, поэтому он виден и в мобильном меню */}
+          <LanguageSwitcher />
         </nav>
       </div>
     </header>
@@ -54,39 +93,36 @@ function Header() {
 }
 
 function Footer() {
+  const { t } = useLang()
   return (
     <footer className="footer">
       <div className="container footer-inner">
         <div>
           <div className="logo">
-            <span className="logo-mark">M</span>
-            <span>
-              Маркетинг
-              <small>Инженерный колледж</small>
-            </span>
+            <Logo />
           </div>
-          <p className="muted">Учим продвигать продукты, бренды и идеи.</p>
+          <p className="muted">{t.footer.tagline}</p>
         </div>
         <div>
-          <h4>Разделы</h4>
+          <h4>{t.footer.sections}</h4>
           {links.slice(1, 5).map((l) => (
-            <Link key={l.to} to={l.to}>{l.label}</Link>
+            <Link key={l.to} to={l.to}>{t.nav[l.key]}</Link>
           ))}
         </div>
         <div>
-          <h4>Студентам</h4>
+          <h4>{t.footer.students}</h4>
           {links.slice(5).map((l) => (
-            <Link key={l.to} to={l.to}>{l.label}</Link>
+            <Link key={l.to} to={l.to}>{t.nav[l.key]}</Link>
           ))}
         </div>
         <div>
-          <h4>Контакты</h4>
+          <h4>{t.footer.contacts}</h4>
           <p>{contacts.phone}</p>
           <p>{contacts.email}</p>
           <p>{contacts.hours}</p>
         </div>
       </div>
-      <div className="container copyright">© {new Date().getFullYear()} Направление «Маркетинг», Инженерный колледж</div>
+      <div className="container copyright">© {new Date().getFullYear()} {t.footer.copyright}</div>
     </footer>
   )
 }
@@ -145,8 +181,9 @@ export function Counter({ value, suffix = '', duration = 1500 }) {
 }
 
 export function Filter({ options, active, onChange }) {
+  const { t } = useLang()
   return (
-    <div className="filter" role="group" aria-label="Фильтр по категории">
+    <div className="filter" role="group" aria-label={t.common.filterLabel}>
       {options.map((o) => (
         <button
           key={o}
@@ -154,7 +191,8 @@ export function Filter({ options, active, onChange }) {
           aria-pressed={o === active}
           onClick={() => onChange(o)}
         >
-          {o}
+          {/* Категории пока берутся из data.js на русском, переводим только кнопку «Все» */}
+          {o === 'Все' ? t.common.all : o}
         </button>
       ))}
     </div>
@@ -188,11 +226,12 @@ export function Accordion({ items }) {
 }
 
 export function Map() {
+  const { t } = useLang()
   // TODO: заменить на точный адрес колледжа
   return (
     <iframe
       src="https://www.google.com/maps?q=Бишкек&output=embed"
-      title="Карта: как нас найти"
+      title={t.map.title}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
       style={{ width: '100%', height: '300px', border: 0, borderRadius: 'var(--radius)', marginTop: '24px', display: 'block' }}
@@ -201,15 +240,16 @@ export function Map() {
 }
 
 export function CtaBanner() {
+  const { t } = useLang()
   return (
     <section className="section">
       <div className="container">
         <div className="cta">
           <div>
-            <h2>Остались вопросы о поступлении?</h2>
-            <p>Напишите нам — ответим в течение рабочего дня.</p>
+            <h2>{t.cta.title}</h2>
+            <p>{t.cta.text}</p>
           </div>
-          <Link to="/contacts" className="btn btn-light">Задать вопрос</Link>
+          <Link to="/contacts" className="btn btn-light">{t.common.askQuestion}</Link>
         </div>
       </div>
     </section>
