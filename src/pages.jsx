@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Accordion, Counter, CtaBanner, Filter, PageHeader } from './components.jsx'
+import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader } from './components.jsx'
 import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
   projectCategories, projects, skills, stats, steps, teachers,
@@ -425,6 +425,7 @@ export function Contacts() {
               <li><strong>Email</strong><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
               <li><strong>Приёмная комиссия</strong>{contacts.hours}</li>
             </ul>
+            <Map />
             <h3 className="faq-title">Частые вопросы</h3>
             <Accordion items={faq} />
           </div>

@@ -187,6 +187,19 @@ export function Accordion({ items }) {
   )
 }
 
+export function Map() {
+  // TODO: заменить на точный адрес колледжа
+  return (
+    <iframe
+      src="https://www.google.com/maps?q=Бишкек&output=embed"
+      title="Карта: как нас найти"
+      loading="lazy"
+      referrerPolicy="no-referrer-when-downgrade"
+      style={{ width: '100%', height: '300px', border: 0, borderRadius: 'var(--radius)', marginTop: '24px', display: 'block' }}
+    />
+  )
+}
+
 export function CtaBanner() {
   return (
     <section className="section">
