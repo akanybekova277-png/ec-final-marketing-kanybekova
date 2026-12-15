@@ -220,6 +220,13 @@ export function Curriculum() {
   )
 }
 
+// Инициалы для кружка: первая буква первого и последнего слова.
+// 'Nurkasymov U.' → 'NU', 'Ulanov Eldar' → 'UE'
+function getInitials(name) {
+  const words = name.split(' ')
+  return words[0][0] + words[words.length - 1][0]
+}
+
 export function Teachers() {
   const { t, tr } = useLang()
   return (
@@ -228,12 +235,10 @@ export function Teachers() {
       <section className="section">
         <div className="container grid grid-3">
           {teachers.map((teacher) => (
-            <div key={teacher.name.ru} className="card teacher-card">
-              <div className="avatar">{tr(teacher.initials)}</div>
-              <h3>{tr(teacher.name)}</h3>
-              <div className="accent-text">{tr(teacher.role)}</div>
+            <div key={teacher.name} className="card teacher-card">
+              <div className="avatar">{getInitials(teacher.name)}</div>
+              <h3>{teacher.name}</h3>
               <p>{tr(teacher.subjects)}</p>
-              <p className="muted small">{tr(teacher.exp)}</p>
             </div>
           ))}
         </div>

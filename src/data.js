@@ -1,5 +1,6 @@
 // Весь контент сайта в одном месте. Учебный план, профессии, цифры и контакты — с сайта
-// колледжа college.edu.kg. Преподаватели, проекты, кейсы и новости пока демонстрационные (TODO).
+// колледжа college.edu.kg, преподаватели — из списка колледжа. Проекты, кейсы и новости пока
+// демонстрационные (TODO).
 //
 // Каждый текст — объект с тремя языками: { ru: '...', en: '...', ky: '...' }.
 // В компонентах текст на нужном языке достаём функцией tr(): tr(item.title).
@@ -132,50 +133,26 @@ export const curriculum = [
   },
 ]
 
-// TODO: заменить на реальные данные
+// Преподаватели колледжа. Имя пишем латиницей, как в списке колледжа, поэтому это
+// обычная строка: tr() возвращает её без изменений. Предметы — на трёх языках.
 export const teachers = [
-  {
-    name: { ru: 'Преподаватель 1', en: 'Teacher 1', ky: 'Мугалим 1' },
-    initials: { ru: 'П1', en: 'T1', ky: 'М1' },
-    role: { ru: 'Руководитель направления', en: 'Head of the program', ky: 'Багыттын жетекчиси' },
-    subjects: { ru: 'Стратегический маркетинг, брендинг', en: 'Strategic marketing, branding', ky: 'Стратегиялык маркетинг, брендинг' },
-    exp: { ru: '12 лет в FMCG-маркетинге', en: '12 years in FMCG marketing', ky: 'FMCG-маркетингде 12 жыл' },
-  },
-  {
-    name: { ru: 'Преподаватель 2', en: 'Teacher 2', ky: 'Мугалим 2' },
-    initials: { ru: 'П2', en: 'T2', ky: 'М2' },
-    role: { ru: 'Преподаватель', en: 'Teacher', ky: 'Мугалим' },
-    subjects: { ru: 'Таргетированная реклама, веб-аналитика', en: 'Targeted advertising, web analytics', ky: 'Таргеттелген жарнама, веб-аналитика' },
-    exp: { ru: 'Руководитель digital-агентства', en: 'Head of a digital agency', ky: 'Digital-агенттиктин жетекчиси' },
-  },
-  {
-    name: { ru: 'Преподаватель 3', en: 'Teacher 3', ky: 'Мугалим 3' },
-    initials: { ru: 'П3', en: 'T3', ky: 'М3' },
-    role: { ru: 'Преподаватель', en: 'Teacher', ky: 'Мугалим' },
-    subjects: { ru: 'Маркетинговые исследования, статистика', en: 'Marketing research, statistics', ky: 'Маркетингдик изилдөөлөр, статистика' },
-    exp: { ru: 'Кандидат экономических наук', en: 'PhD in Economics', ky: 'Экономика илимдеринин кандидаты' },
-  },
-  {
-    name: { ru: 'Преподаватель 4', en: 'Teacher 4', ky: 'Мугалим 4' },
-    initials: { ru: 'П4', en: 'T4', ky: 'М4' },
-    role: { ru: 'Преподаватель', en: 'Teacher', ky: 'Мугалим' },
-    subjects: { ru: 'SMM, контент-маркетинг', en: 'SMM, content marketing', ky: 'SMM, контент-маркетинг' },
-    exp: { ru: 'Вёл соцсети для 40+ брендов', en: 'Has run social media for 40+ brands', ky: '40тан ашык бренддин социалдык тармактарын жүргүзгөн' },
-  },
-  {
-    name: { ru: 'Преподаватель 5', en: 'Teacher 5', ky: 'Мугалим 5' },
-    initials: { ru: 'П5', en: 'T5', ky: 'М5' },
-    role: { ru: 'Преподаватель', en: 'Teacher', ky: 'Мугалим' },
-    subjects: { ru: 'Графический дизайн, копирайтинг', en: 'Graphic design, copywriting', ky: 'Графикалык дизайн, копирайтинг' },
-    exp: { ru: 'Арт-директор, 8 лет в рекламе', en: 'Art director, 8 years in advertising', ky: 'Арт-директор, жарнамада 8 жыл' },
-  },
-  {
-    name: { ru: 'Преподаватель 6', en: 'Teacher 6', ky: 'Мугалим 6' },
-    initials: { ru: 'П6', en: 'T6', ky: 'М6' },
-    role: { ru: 'Наставник проектов', en: 'Project mentor', ky: 'Долбоорлордун насаатчысы' },
-    subjects: { ru: 'Предпринимательство, управление проектами', en: 'Entrepreneurship, project management', ky: 'Ишкердик, долбоорлорду башкаруу' },
-    exp: { ru: 'Основатель двух стартапов', en: 'Founder of two startups', ky: 'Эки стартаптын негиздөөчүсү' },
-  },
+  { name: 'Nurkasymov U.', subjects: { ru: 'Финансы, денежное обращение и кредит; Финансовый учёт в управлении организацией', en: 'Finance, Money Circulation and Credit; Financial Accounting in Organizational Management', ky: 'Финансы, акча жүгүртүү жана кредит; Уюмду башкаруудагы финансылык эсеп' } },
+  { name: 'Asanov T.', subjects: { ru: 'Экономическая теория', en: 'Economic Theory', ky: 'Экономикалык теория' } },
+  { name: 'Bekbolotova M.', subjects: { ru: 'Психология', en: 'Psychology', ky: 'Психология' } },
+  { name: 'Ulanov Eldar', subjects: { ru: 'Веб-программирование, ИИ-инструменты', en: 'Web Programming, AI Tools', ky: 'Веб-программалоо, ЖИ куралдары' } },
+  { name: 'Zhumataeva Diana', subjects: { ru: 'Профессиональная математика, ИИ-инструменты', en: 'Professional Mathematics, AI Tools', ky: 'Кесиптик математика, ЖИ куралдары' } },
+  { name: 'Berdibekova Aizada', subjects: { ru: 'Программирование на Python', en: 'Python Programming', ky: 'Python тилинде программалоо' } },
+  { name: 'Shaidullaev N.', subjects: { ru: 'Программирование (Java)', en: 'Programming (Java)', ky: 'Программалоо (Java)' } },
+  { name: 'Aibek uulu D.', subjects: { ru: 'Компьютерные сети, Операционные системы', en: 'Computer Networks, Operating Systems', ky: 'Компьютердик тармактар, Операциялык системалар' } },
+  { name: 'Mazhitov D.', subjects: { ru: 'Основы информационной безопасности', en: 'Fundamentals of Information Security', ky: 'Маалыматтык коопсуздуктун негиздери' } },
+  { name: 'Uysal Z.', subjects: { ru: 'Английский язык', en: 'English', ky: 'Англис тили' } },
+  { name: 'Biygeldieva Zh.', subjects: { ru: 'Английский язык', en: 'English', ky: 'Англис тили' } },
+  { name: 'Tentiev Zh.', subjects: { ru: 'Английский язык', en: 'English', ky: 'Англис тили' } },
+  { name: 'Uyldasheva K.', subjects: { ru: 'Русский язык', en: 'Russian', ky: 'Орус тили' } },
+  { name: 'Musaeva Ainura', subjects: { ru: 'Кыргызский язык', en: 'Kyrgyz', ky: 'Кыргыз тили' } },
+  { name: 'Imangazieva Aida', subjects: { ru: 'Кыргызский язык', en: 'Kyrgyz', ky: 'Кыргыз тили' } },
+  { name: 'Kydykova Akylai', subjects: { ru: 'College counseling (консультирование)', en: 'College counseling', ky: 'College counseling (кеңеш берүү)' } },
+  { name: 'Abdyldaev B.', subjects: { ru: 'Физическая культура', en: 'Physical Education', ky: 'Дене тарбия' } },
 ]
 
 // Профессии — как на сайте колледжа. Описание — коротко, чем занимается специалист.
