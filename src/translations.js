@@ -32,7 +32,6 @@ export const translations = {
     },
     common: {
       askQuestion: 'Задать вопрос',
-      all: 'Все',
       filterLabel: 'Фильтр по категории',
       readMore: 'Читать →',
     },
@@ -183,7 +182,6 @@ export const translations = {
     },
     common: {
       askQuestion: 'Ask a question',
-      all: 'All',
       filterLabel: 'Filter by category',
       readMore: 'Read →',
     },
@@ -334,7 +332,6 @@ export const translations = {
     },
     common: {
       askQuestion: 'Суроо берүү',
-      all: 'Баары',
       filterLabel: 'Категория боюнча чыпка',
       readMore: 'Окуу →',
     },

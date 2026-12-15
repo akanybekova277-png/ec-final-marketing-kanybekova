@@ -93,7 +93,7 @@ function Header() {
 }
 
 function Footer() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -119,7 +119,7 @@ function Footer() {
           <h4>{t.footer.contacts}</h4>
           <p>{contacts.phone}</p>
           <p>{contacts.email}</p>
-          <p>{contacts.hours}</p>
+          <p>{tr(contacts.hours)}</p>
         </div>
       </div>
       <div className="container copyright">© {new Date().getFullYear()} {t.footer.copyright}</div>
@@ -180,19 +180,20 @@ export function Counter({ value, suffix = '', duration = 1500 }) {
   return <span ref={ref}>{current}{suffix}</span>
 }
 
+// options — объект категорий из data.js: { all: {ru, en, ky}, smm: {...}, ... }
+// active и onChange работают с ключом ('all', 'smm'), а на кнопке — перевод.
 export function Filter({ options, active, onChange }) {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <div className="filter" role="group" aria-label={t.common.filterLabel}>
-      {options.map((o) => (
+      {Object.keys(options).map((key) => (
         <button
-          key={o}
-          className={o === active ? 'chip active' : 'chip'}
-          aria-pressed={o === active}
-          onClick={() => onChange(o)}
+          key={key}
+          className={key === active ? 'chip active' : 'chip'}
+          aria-pressed={key === active}
+          onClick={() => onChange(key)}
         >
-          {/* Категории пока берутся из data.js на русском, переводим только кнопку «Все» */}
-          {o === 'Все' ? t.common.all : o}
+          {tr(options[key])}
         </button>
       ))}
     </div>
@@ -200,23 +201,24 @@ export function Filter({ options, active, onChange }) {
 }
 
 export function Accordion({ items }) {
+  const { tr } = useLang()
   const [openIndex, setOpenIndex] = useState(0)
   return (
     <div className="accordion">
       {items.map((item, i) => {
         const open = i === openIndex
         return (
-          <div key={item.q} className={open ? 'acc-item open' : 'acc-item'}>
+          <div key={item.q.ru} className={open ? 'acc-item open' : 'acc-item'}>
             <button
               className="acc-question"
               aria-expanded={open}
               onClick={() => setOpenIndex(open ? -1 : i)}
             >
-              {item.q}
+              {tr(item.q)}
               <span className="acc-icon">+</span>
             </button>
             <div className="acc-answer">
-              <p>{item.a}</p>
+              <p>{tr(item.a)}</p>
             </div>
           </div>
         )

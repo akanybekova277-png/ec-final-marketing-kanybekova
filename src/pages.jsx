@@ -8,30 +8,31 @@ import {
 import { useLang } from './LanguageContext.jsx'
 
 function NewsCard({ item }) {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <Link to={`/news/${item.id}`} className="card news-card">
       <div className="news-meta">
-        <span className="tag">{item.category}</span>
+        <span className="tag">{tr(newsCategories[item.category])}</span>
         <time dateTime={item.date}>{formatDate(item.date, t.locale)}</time>
       </div>
-      <h3>{item.title}</h3>
-      <p>{item.excerpt}</p>
+      <h3>{tr(item.title)}</h3>
+      <p>{tr(item.excerpt)}</p>
       <span className="more">{t.common.readMore}</span>
     </Link>
   )
 }
 
 function ProjectCard({ p }) {
+  const { tr } = useLang()
   return (
     <article className="card project-card">
       <div className="project-cover" style={{ background: p.color }}>
-        <span>{p.category}</span>
+        <span>{tr(projectCategories[p.category])}</span>
       </div>
       <div className="project-body">
-        <h3>{p.title}</h3>
-        <p>{p.text}</p>
-        <div className="muted small">{p.team} · {p.year}</div>
+        <h3>{tr(p.title)}</h3>
+        <p>{tr(p.text)}</p>
+        <div className="muted small">{tr(p.team)} · {p.year}</div>
       </div>
     </article>
   )
@@ -39,8 +40,20 @@ function ProjectCard({ p }) {
 
 const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date))
 
+// Карточка навыка: одинаковая на Главной и на странице «О направлении»
+function SkillCard({ s }) {
+  const { tr } = useLang()
+  return (
+    <div className="card skill-card">
+      <div className="skill-icon">{s.icon}</div>
+      <h3>{tr(s.title)}</h3>
+      <p>{tr(s.text)}</p>
+    </div>
+  )
+}
+
 export function Home() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <section className="hero">
@@ -66,9 +79,9 @@ export function Home() {
       <section className="section stats-section">
         <div className="container stats">
           {stats.map((s) => (
-            <div key={s.label} className="stat">
+            <div key={s.label.ru} className="stat">
               <div className="stat-value"><Counter value={s.value} suffix={s.suffix} /></div>
-              <div className="stat-label">{s.label}</div>
+              <div className="stat-label">{tr(s.label)}</div>
             </div>
           ))}
         </div>
@@ -78,13 +91,7 @@ export function Home() {
         <div className="container">
           <h2 className="section-title">{t.home.skillsTitle}</h2>
           <div className="grid grid-3">
-            {skills.map((s) => (
-              <div key={s.title} className="card skill-card">
-                <div className="skill-icon">{s.icon}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
+            {skills.map((s) => <SkillCard key={s.title.ru} s={s} />)}
           </div>
         </div>
       </section>
@@ -96,7 +103,7 @@ export function Home() {
             <Link to="/projects" className="more">{t.home.allProjects}</Link>
           </div>
           <div className="grid grid-3">
-            {projects.slice(0, 3).map((p) => <ProjectCard key={p.title} p={p} />)}
+            {projects.slice(0, 3).map((p) => <ProjectCard key={p.title.ru} p={p} />)}
           </div>
         </div>
       </section>
@@ -159,13 +166,7 @@ export function About() {
         <div className="container">
           <h2 className="section-title">{t.about.skillsTitle}</h2>
           <div className="grid grid-3">
-            {skills.map((s) => (
-              <div key={s.title} className="card skill-card">
-                <div className="skill-icon">{s.icon}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
+            {skills.map((s) => <SkillCard key={s.title.ru} s={s} />)}
           </div>
         </div>
       </section>
@@ -175,22 +176,22 @@ export function About() {
 }
 
 export function Curriculum() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <PageHeader title={t.curriculum.title} text={t.curriculum.text} />
       <section className="section">
         <div className="container timeline">
           {curriculum.map((c, i) => (
-            <div key={c.year} className="timeline-item">
+            <div key={c.year.ru} className="timeline-item">
               <div className="timeline-dot">{i + 1}</div>
               <div className="card">
                 <div className="timeline-head">
-                  <h3>{c.year}</h3>
-                  <span className="tag">{c.focus}</span>
+                  <h3>{tr(c.year)}</h3>
+                  <span className="tag">{tr(c.focus)}</span>
                 </div>
                 <ul className="subject-list">
-                  {c.subjects.map((s) => <li key={s}>{s}</li>)}
+                  {tr(c.subjects).map((s) => <li key={s}>{s}</li>)}
                 </ul>
               </div>
             </div>
@@ -203,19 +204,19 @@ export function Curriculum() {
 }
 
 export function Teachers() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <PageHeader title={t.teachers.title} text={t.teachers.text} />
       <section className="section">
         <div className="container grid grid-3">
           {teachers.map((teacher) => (
-            <div key={teacher.name} className="card teacher-card">
-              <div className="avatar">{teacher.initials}</div>
-              <h3>{teacher.name}</h3>
-              <div className="accent-text">{teacher.role}</div>
-              <p>{teacher.subjects}</p>
-              <p className="muted small">{teacher.exp}</p>
+            <div key={teacher.name.ru} className="card teacher-card">
+              <div className="avatar">{tr(teacher.initials)}</div>
+              <h3>{tr(teacher.name)}</h3>
+              <div className="accent-text">{tr(teacher.role)}</div>
+              <p>{tr(teacher.subjects)}</p>
+              <p className="muted small">{tr(teacher.exp)}</p>
             </div>
           ))}
         </div>
@@ -225,7 +226,7 @@ export function Teachers() {
 }
 
 export function Career() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <PageHeader title={t.career.title} text={t.career.text} />
@@ -234,10 +235,10 @@ export function Career() {
           <h2 className="section-title">{t.career.professionsTitle}</h2>
           <div className="grid grid-3">
             {careers.map((c) => (
-              <div key={c.title} className="card career-card">
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <div className="salary">{c.salary}</div>
+              <div key={c.title.ru} className="card career-card">
+                <h3>{tr(c.title)}</h3>
+                <p>{tr(c.text)}</p>
+                <div className="salary">{tr(c.salary)}</div>
               </div>
             ))}
           </div>
@@ -249,10 +250,10 @@ export function Career() {
           <h2 className="section-title">{t.career.pathTitle}</h2>
           <div className="steps">
             {steps.map((s, i) => (
-              <div key={s.title} className="step">
+              <div key={s.title.ru} className="step">
                 <div className="step-num">{i + 1}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{tr(s.title)}</h3>
+                <p>{tr(s.text)}</p>
               </div>
             ))}
           </div>
@@ -265,8 +266,9 @@ export function Career() {
 
 export function Projects() {
   const { t } = useLang()
-  const [category, setCategory] = useState('Все')
-  const list = category === 'Все' ? projects : projects.filter((p) => p.category === category)
+  // В category хранится ключ ('all', 'smm', ...), поэтому фильтр работает на любом языке
+  const [category, setCategory] = useState('all')
+  const list = category === 'all' ? projects : projects.filter((p) => p.category === category)
   return (
     <>
       <PageHeader title={t.projects.title} text={t.projects.text} />
@@ -274,7 +276,7 @@ export function Projects() {
         <div className="container">
           <Filter options={projectCategories} active={category} onChange={setCategory} />
           <div className="grid grid-3">
-            {list.map((p) => <ProjectCard key={p.title} p={p} />)}
+            {list.map((p) => <ProjectCard key={p.title.ru} p={p} />)}
           </div>
         </div>
       </section>
@@ -283,23 +285,23 @@ export function Projects() {
 }
 
 export function Cases() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <PageHeader title={t.cases.title} text={t.cases.text} />
       <section className="section">
         <div className="container case-list">
           {cases.map((c) => (
-            <article key={c.title} className="card case-card">
-              <div className="muted small">{t.cases.client} {c.client}</div>
-              <h2>{c.title}</h2>
+            <article key={c.title.ru} className="card case-card">
+              <div className="muted small">{t.cases.client} {tr(c.client)}</div>
+              <h2>{tr(c.title)}</h2>
               <div className="case-grid">
-                <div><h4>{t.cases.problem}</h4><p>{c.problem}</p></div>
-                <div><h4>{t.cases.solution}</h4><p>{c.solution}</p></div>
-                <div className="case-result"><h4>{t.cases.result}</h4><p>{c.result}</p></div>
+                <div><h4>{t.cases.problem}</h4><p>{tr(c.problem)}</p></div>
+                <div><h4>{t.cases.solution}</h4><p>{tr(c.solution)}</p></div>
+                <div className="case-result"><h4>{t.cases.result}</h4><p>{tr(c.result)}</p></div>
               </div>
               <div className="tags">
-                {c.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                {tr(c.tags).map((tag) => <span key={tag} className="tag">{tag}</span>)}
               </div>
             </article>
           ))}
@@ -312,8 +314,8 @@ export function Cases() {
 
 export function News() {
   const { t } = useLang()
-  const [category, setCategory] = useState('Все')
-  const list = category === 'Все' ? sortedNews : sortedNews.filter((n) => n.category === category)
+  const [category, setCategory] = useState('all')
+  const list = category === 'all' ? sortedNews : sortedNews.filter((n) => n.category === category)
   return (
     <>
       <PageHeader title={t.news.title} text={t.news.text} />
@@ -330,7 +332,7 @@ export function News() {
 }
 
 export function NewsItem() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   const { id } = useParams()
   const item = news.find((n) => n.id === id)
   if (!item) return <NotFound />
@@ -341,15 +343,15 @@ export function NewsItem() {
         <div className="container narrow">
           <Link to="/news" className="back">{t.news.back}</Link>
           <div className="news-meta">
-            <span className="tag">{item.category}</span>
+            <span className="tag">{tr(newsCategories[item.category])}</span>
             <time dateTime={item.date}>{formatDate(item.date, t.locale)}</time>
           </div>
-          <h1>{item.title}</h1>
+          <h1>{tr(item.title)}</h1>
         </div>
       </section>
       <section className="section">
         <div className="container narrow article">
-          {item.body.map((p) => <p key={p}>{p}</p>)}
+          {tr(item.body).map((p) => <p key={p}>{p}</p>)}
         </div>
       </section>
       <section className="section alt">
@@ -382,7 +384,7 @@ function validate(form) {
 const topicKeys = ['admission', 'study', 'career', 'other']
 
 export function Contacts() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
@@ -419,10 +421,10 @@ export function Contacts() {
           <div>
             <h2>{t.contacts.howTitle}</h2>
             <ul className="contact-list">
-              <li><strong>{t.contacts.address}</strong>{contacts.address}</li>
+              <li><strong>{t.contacts.address}</strong>{tr(contacts.address)}</li>
               <li><strong>{t.contacts.phone}</strong><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
               <li><strong>{t.contacts.email}</strong><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-              <li><strong>{t.contacts.hours}</strong>{contacts.hours}</li>
+              <li><strong>{t.contacts.hours}</strong>{tr(contacts.hours)}</li>
             </ul>
             <Map />
             <h3 className="faq-title">{t.contacts.faqTitle}</h3>

@@ -20,11 +20,16 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = lang
   }, [lang])
 
-  // t — тексты на выбранном языке, например t.nav.home
+  // t — тексты интерфейса на выбранном языке, например t.nav.home
   const t = translations[lang]
 
+  // tr — достаёт текст на выбранном языке из данных data.js.
+  // field выглядит так: { ru: '...', en: '...', ky: '...' }.
+  // Если пришла обычная строка (например, телефон), возвращаем её как есть.
+  const tr = (field) => (typeof field === 'string' ? field : field[lang])
+
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, tr }}>
       {children}
     </LanguageContext.Provider>
   )
