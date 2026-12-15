@@ -41,13 +41,20 @@ function LanguageSwitcher() {
   )
 }
 
-function Logo() {
+// light — белый вариант логотипа для тёмного подвала
+function Logo({ light = false }) {
   const { t } = useLang()
   return (
     <>
-      {/* Логотип лежит в public/images, поэтому путь начинается с /images.
+      {/* Логотип E|C лежит в public/images, поэтому путь начинается с /images.
           alt пустой: название колледжа уже написано текстом рядом. */}
-      <img className="logo-img" src="/images/logo.png" alt="" width="44" height="44" />
+      <img
+        className="logo-img"
+        src={light ? '/images/logo-white.svg' : '/images/logo.svg'}
+        alt=""
+        width="50"
+        height="30"
+      />
       <span>
         {t.header.brand}
         <small>{t.header.college}</small>
@@ -101,7 +108,7 @@ function Footer() {
       <div className="container footer-inner">
         <div>
           <div className="logo">
-            <Logo />
+            <Logo light />
           </div>
           <p className="muted">{t.footer.tagline}</p>
         </div>
