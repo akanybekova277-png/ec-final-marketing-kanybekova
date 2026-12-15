@@ -704,7 +704,44 @@ export const contacts = {
   phone: '+996 226 14 22 22',
   social: [
     { name: 'Instagram', url: 'https://www.instagram.com/engineering.college.la/' },
-    { name: 'Telegram', url: 'https://t.me/+996226142222' },
     { name: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=996226142222' },
   ],
+}
+
+// Фотографии с официального сайта колледжа college.edu.kg (уменьшены до ширины 1200px).
+// alt — описание фото на трёх языках: его читают программы для незрячих
+// и его видно, если картинка не загрузилась.
+export const photos = {
+  students: {
+    src: '/images/students.jpg',
+    alt: {
+      ru: 'Трое студентов колледжа с ноутбуком и книгами в коридоре',
+      en: 'Three college students with a laptop and books in a hallway',
+      ky: 'Колледждин үч студенти коридордо ноутбук жана китептер менен',
+    },
+  },
+  classroom: {
+    src: '/images/classroom.jpg',
+    alt: {
+      ru: 'Студенты работают за ноутбуками на занятии',
+      en: 'Students working on laptops in class',
+      ky: 'Студенттер сабакта ноутбуктарда иштеп жатышат',
+    },
+  },
+  campus: {
+    src: '/images/campus.jpg',
+    alt: {
+      ru: 'Студенты с ноутбуками в коридоре колледжа',
+      en: 'Students with laptops in the college hallway',
+      ky: 'Колледждин коридорунда ноутбук көтөргөн студенттер',
+    },
+  },
+  teamwork: {
+    src: '/images/teamwork.jpg',
+    alt: {
+      ru: 'Двое студентов вместе работают за ноутбуками',
+      en: 'Two students working together on laptops',
+      ky: 'Эки студент ноутбуктарда чогуу иштеп жатышат',
+    },
+  },
 }

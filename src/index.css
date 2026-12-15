@@ -117,17 +117,11 @@ img { max-width: 100%; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 540px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .hero-visual { position: relative; height: 400px; }
-/* Тёмно-синяя панель с буквой M и силуэтом гор внизу */
-.hero-circle {
-  position: absolute; inset: 20px 30px; border-radius: var(--radius); overflow: hidden;
-  background: linear-gradient(160deg, var(--primary-2), var(--primary));
-  display: grid; place-items: center; color: #fff;
-  font-family: var(--font-heading); font-size: 8rem; font-weight: 800;
-}
-.hero-circle::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
-  background: #1c3154;
-  clip-path: polygon(0 100%, 0 70%, 14% 45%, 26% 62%, 42% 20%, 55% 50%, 68% 30%, 82% 58%, 100% 35%, 100% 100%);
+/* Фото студентов на первом экране.
+   object-fit: cover заполняет рамку целиком и обрезает лишнее, не искажая фото. */
+.hero-photo {
+  position: absolute; top: 20px; left: 30px; width: calc(100% - 60px); height: calc(100% - 40px);
+  object-fit: cover; border-radius: var(--radius); background: var(--bg-alt);
 }
 .bubble {
   position: absolute; z-index: 1; background: #fff; padding: 12px 18px; border-radius: var(--radius-sm);
@@ -152,6 +146,8 @@ img { max-width: 100%; }
 .grid { display: grid; gap: 24px; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+/* Фото внутри страницы: на всю ширину колонки, с тем же скруглением, что у карточек */
+.photo { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 24px; }
 
 /* Карточки: белые, тонкая рамка, небольшое скругление */
 .card {
@@ -335,7 +331,6 @@ img { max-width: 100%; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .hero-inner, .two-col { grid-template-columns: 1fr; }
   .hero-visual { height: 300px; max-width: 380px; width: 100%; margin: 0 auto; }
-  .hero-circle { font-size: 6rem; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
   .stat:nth-child(3) { border-left: 0; }
   .steps { grid-template-columns: repeat(2, 1fr); }

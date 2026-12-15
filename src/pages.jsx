@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader, SocialLinks } from './components.jsx'
 import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
-  projectCategories, projects, skills, stats, steps, teachers,
+  photos, projectCategories, projects, skills, stats, steps, teachers,
 } from './data.js'
 import { useLang } from './LanguageContext.jsx'
 
@@ -67,11 +67,18 @@ export function Home() {
               <Link to="/about" className="btn btn-outline">{t.nav.about}</Link>
             </div>
           </div>
-          <div className="hero-visual" aria-hidden="true">
-            <div className="bubble b1">{t.home.bubbles[0]}</div>
-            <div className="bubble b2">{t.home.bubbles[1]}</div>
-            <div className="bubble b3">{t.home.bubbles[2]}</div>
-            <div className="hero-circle">M</div>
+          <div className="hero-visual">
+            <img
+              className="hero-photo"
+              src={photos.students.src}
+              alt={tr(photos.students.alt)}
+              width="1200"
+              height="800"
+            />
+            {/* Плашки — украшение, программам для незрячих их читать не нужно */}
+            <div className="bubble b1" aria-hidden="true">{t.home.bubbles[0]}</div>
+            <div className="bubble b2" aria-hidden="true">{t.home.bubbles[1]}</div>
+            <div className="bubble b3" aria-hidden="true">{t.home.bubbles[2]}</div>
           </div>
         </div>
       </section>
@@ -133,7 +140,7 @@ export function Home() {
 }
 
 export function About() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
   return (
     <>
       <PageHeader title={t.about.title} text={t.about.text} />
@@ -144,11 +151,21 @@ export function About() {
             <p>{t.about.whatText1}</p>
             <p>{t.about.whatText2}</p>
           </div>
-          <div className="card highlight">
-            <h3>{t.about.summaryTitle}</h3>
-            <ul className="check-list">
-              {t.about.summary.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+          <div>
+            <img
+              className="photo"
+              src={photos.classroom.src}
+              alt={tr(photos.classroom.alt)}
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+            <div className="card highlight">
+              <h3>{t.about.summaryTitle}</h3>
+              <ul className="check-list">
+                {t.about.summary.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
