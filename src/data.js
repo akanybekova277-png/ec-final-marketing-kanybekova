@@ -75,10 +75,11 @@ export const skills = [
   },
 ]
 
-// Учебный план с сайта колледжа: 4 семестра.
+// Учебный план с сайта колледжа: 4 семестра (совпадают с college.edu.kg/academics/marketing).
 // Первым идёт подготовительный год — только для тех, кто поступает после 9 класса.
 // step — что написано в кружке слева, subjects — список предметов на каждом языке
 export const curriculum = [
+  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     step: '+1',
     year: { ru: 'Подготовительный год', en: 'Foundation year', ky: 'Даярдоо жылы' },
@@ -649,6 +650,7 @@ export const news = [
 ]
 
 export const faq = [
+  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     q: { ru: 'Кто может поступить на направление?', en: 'Who can apply to the program?', ky: 'Багытка ким тапшыра алат?' },
     a: {
@@ -657,6 +659,7 @@ export const faq = [
       ky: '9 жана 11-класстардын бүтүрүүчүлөрү. 9-класстан кийин адегенде бир жыл жалпы билим берүүчү предметтер окулат. Атайын даярдык керек эмес — баарын нөлдөн үйрөтөбүз.',
     },
   },
+  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     q: { ru: 'Сколько длится обучение?', en: 'How long does the program take?', ky: 'Окуу канча убакытка созулат?' },
     a: {
@@ -702,6 +705,9 @@ export const contacts = {
   // Адрес для карты Google
   mapQuery: 'Сухэ Батора 23, Бишкек',
   phone: '+996 226 14 22 22',
+  // Кнопки в шапке: чат WhatsApp и страница Instagram
+  whatsapp: 'https://wa.me/996226142222',
+  instagram: { name: 'engineering.college.la', url: 'https://www.instagram.com/engineering.college.la/' },
   social: [
     { name: 'Instagram', url: 'https://www.instagram.com/engineering.college.la/' },
     { name: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=996226142222' },

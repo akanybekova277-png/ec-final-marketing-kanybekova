@@ -72,11 +72,11 @@ img { max-width: 100%; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
-/* Шапка шире остального контента: в ней 9 ссылок и переключатель языка */
-.header .container { width: min(1340px, 100% - 40px); }
+/* Шапка шире остального контента: в ней меню, две кнопки и переключатель языка */
+.header .container { width: min(1380px, 100% - 32px); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
 .logo {
-  display: flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.15;
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; line-height: 1.15;
   font-family: var(--font-heading); font-weight: 800; color: var(--primary);
   text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem;
 }
@@ -85,15 +85,41 @@ img { max-width: 100%; }
   letter-spacing: 0.18em; margin-top: 3px;
 }
 .logo-img { width: 50px; height: 30px; flex-shrink: 0; }
-.nav { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
-.nav a {
-  position: relative; padding: 8px 9px; text-decoration: none; color: var(--primary);
-  font-size: 0.88rem; font-weight: 600; transition: color 0.15s;
+.nav { display: flex; gap: 2px; align-items: center; }
+/* Ссылки меню и кнопки выпадающих списков выглядят одинаково */
+.nav a, .dropdown-toggle {
+  position: relative; padding: 8px 8px; text-decoration: none; color: var(--primary);
+  font-size: 0.9rem; font-weight: 600; transition: color 0.15s; white-space: nowrap;
 }
-.nav a:hover { color: var(--accent); }
+/* У кнопки убираем рамку и фон, которые браузер рисует по умолчанию */
+.dropdown-toggle { font-family: inherit; background: none; border: 0; cursor: pointer; }
+.nav a:hover, .dropdown-toggle:hover { color: var(--accent); }
 /* Активный пункт меню — бордовый с линией снизу */
-.nav a.active { color: var(--accent); }
-.nav a.active::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 2px; height: 2px; background: var(--accent); }
+.nav a.active, .dropdown-toggle.active { color: var(--accent); }
+.nav > a.active::after, .dropdown-toggle.active::after {
+  content: ''; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; background: var(--accent);
+}
+.caret { display: inline-block; font-size: 0.7em; transition: transform 0.15s; }
+.dropdown-toggle[aria-expanded='true'] .caret { transform: rotate(180deg); }
+
+/* Выпадающий список: спрятан, пока у него нет класса open */
+.dropdown { position: relative; }
+.dropdown-menu {
+  display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px;
+  flex-direction: column; padding: 8px; background: #fff;
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.dropdown-menu.open { display: flex; }
+.dropdown-menu a { padding: 10px 12px; border-radius: var(--radius-sm); }
+.dropdown-menu a:hover { background: var(--bg-alt); }
+.dropdown-menu a.active { background: var(--accent-light); }
+
+/* Справа: кнопки WhatsApp и Instagram, потом переключатель языка */
+.header-actions { display: flex; align-items: center; margin-left: 10px; }
+.header-buttons { display: flex; gap: 8px; }
+.nav .btn-sm { display: inline-flex; align-items: center; padding: 9px 12px; font-size: 0.82rem; gap: 6px; color: #fff; }
+.nav .btn-sm.btn-outline { color: var(--primary); }
+.nav .btn-sm.btn-outline:hover { color: #fff; }
 .lang-switch { display: flex; gap: 2px; margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--border); }
 .lang-switch button {
   border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--muted);
@@ -301,7 +327,7 @@ img { max-width: 100%; }
 
 /* Подвал: тёмно-синий */
 .footer { background: var(--primary); color: var(--on-dark); padding: 64px 0 28px; }
-.footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+.footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: 32px; }
 .footer .logo { color: #fff; margin-bottom: 16px; }
 .footer .logo small, .footer .muted { color: var(--on-dark-muted); }
 .footer h4 { color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; }
@@ -321,11 +347,25 @@ img { max-width: 100%; }
     background: #fff; padding: 12px 20px 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
   }
   .nav.open { display: flex; }
-  .nav { align-items: stretch; }
+  .nav { align-items: stretch; max-height: calc(100vh - 76px); overflow-y: auto; }
   .nav a { padding: 12px 16px; }
   .nav a.active { background: var(--bg-alt); }
-  .nav a.active::after { left: 0; top: 8px; bottom: 8px; right: auto; width: 3px; height: auto; }
-  .lang-switch { align-self: flex-start; margin: 8px 0 0 10px; padding-left: 0; border-left: 0; }
+  .nav > a.active::after { left: 0; top: 8px; bottom: 8px; right: auto; width: 3px; height: auto; }
+  /* В бургер-меню подпункты всегда видны списком под заголовком */
+  .dropdown-toggle {
+    width: 100%; text-align: left; padding: 14px 16px 4px; cursor: default;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+  }
+  .dropdown-toggle:hover, .dropdown-toggle.active { color: var(--muted); }
+  .dropdown-toggle.active::after, .caret { display: none; }
+  .dropdown-menu {
+    display: flex; position: static; min-width: 0; padding: 0 0 0 12px;
+    border: 0; box-shadow: none; background: none;
+  }
+  .header-actions { flex-direction: column; align-items: stretch; gap: 12px; margin: 16px 0 0; }
+  .header-buttons { flex-direction: column; }
+  .nav .btn-sm { padding: 12px 16px; font-size: 0.9rem; }
+  .lang-switch { align-self: flex-start; margin: 0; padding-left: 0; border-left: 0; }
 }
 @media (max-width: 900px) {
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -336,6 +376,7 @@ img { max-width: 100%; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .case-grid { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
   .form-card { position: static; }
 }
 @media (max-width: 600px) {

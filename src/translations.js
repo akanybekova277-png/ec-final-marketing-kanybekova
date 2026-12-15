@@ -16,11 +16,18 @@ export const translations = {
       cases: 'Кейсы',
       news: 'Новости',
       contacts: 'Контакты',
+      program: 'О направлении',
+      students: 'Студентам',
+      studentLife: 'Студенческая жизнь',
+      admissions: 'Поступление',
+      aboutCollege: 'О колледже',
+      partners: 'Партнёры',
     },
     header: {
       brand: 'Маркетинг',
       college: 'E|C Engineering College',
       menu: 'Меню',
+      whatsapp: 'Пишите в WhatsApp',
       language: 'Язык сайта',
     },
     footer: {
@@ -28,6 +35,7 @@ export const translations = {
       sections: 'Разделы',
       students: 'Студентам',
       contacts: 'Контакты',
+      college: 'Колледж',
       copyright: 'Направление «Маркетинг», E|C Engineering College (Инженерный колледж Лайт Академия)',
     },
     common: {
@@ -65,6 +73,7 @@ export const translations = {
       summaryTitle: 'Коротко о программе',
       summary: [
         'Срок обучения — 2 года (4 семестра)',
+        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
         'После 9 класса — плюс 1 год общеобразовательных предметов',
         'Практика — 70% обучения',
         'Очно, в Бишкеке',
@@ -165,11 +174,18 @@ export const translations = {
       cases: 'Cases',
       news: 'News',
       contacts: 'Contacts',
+      program: 'Program',
+      students: 'Students',
+      studentLife: 'Student life',
+      admissions: 'Admissions',
+      aboutCollege: 'About the college',
+      partners: 'Partners',
     },
     header: {
       brand: 'Marketing',
       college: 'E|C Engineering College',
       menu: 'Menu',
+      whatsapp: 'Message us on WhatsApp',
       language: 'Site language',
     },
     footer: {
@@ -177,6 +193,7 @@ export const translations = {
       sections: 'Sections',
       students: 'For students',
       contacts: 'Contacts',
+      college: 'College',
       copyright: 'Marketing program, E|C Engineering College (Light Academy Engineering College)',
     },
     common: {
@@ -214,6 +231,7 @@ export const translations = {
       summaryTitle: 'The program in brief',
       summary: [
         'Duration: 2 years (4 semesters)',
+        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
         'After grade 9: plus 1 year of general education subjects',
         'Practice makes up 70% of the program',
         'Full-time, in Bishkek',
@@ -314,11 +332,18 @@ export const translations = {
       cases: 'Кейстер',
       news: 'Жаңылыктар',
       contacts: 'Байланыш',
+      program: 'Багыт жөнүндө',
+      students: 'Студенттерге',
+      studentLife: 'Студенттик жашоо',
+      admissions: 'Кабыл алуу',
+      aboutCollege: 'Колледж жөнүндө',
+      partners: 'Өнөктөштөр',
     },
     header: {
       brand: 'Маркетинг',
       college: 'E|C Engineering College',
       menu: 'Меню',
+      whatsapp: 'WhatsApp’ка жазыңыз',
       language: 'Сайттын тили',
     },
     footer: {
@@ -326,6 +351,7 @@ export const translations = {
       sections: 'Бөлүмдөр',
       students: 'Студенттерге',
       contacts: 'Байланыш',
+      college: 'Колледж',
       copyright: '«Маркетинг» багыты, E|C Engineering College (Лайт Академия инженердик колледжи)',
     },
     common: {
@@ -363,6 +389,7 @@ export const translations = {
       summaryTitle: 'Программа жөнүндө кыскача',
       summary: [
         'Окуу мөөнөтү — 2 жыл (4 семестр)',
+        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
         '9-класстан кийин — жалпы билим берүүчү предметтер боюнча дагы 1 жыл',
         'Практика — окуунун 70%',
         'Күндүзгү, Бишкекте',

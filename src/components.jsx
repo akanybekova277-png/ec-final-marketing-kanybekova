@@ -3,18 +3,82 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { contacts } from './data.js'
 import { useLang } from './LanguageContext.jsx'
 
-// key — это ключ в словаре: текст ссылки берём из t.nav[key]
-const links = [
-  { to: '/', key: 'home' },
+// key — это ключ в словаре: текст ссылки берём из t.nav[key].
+// to — страница нашего сайта, href — внешняя ссылка (откроется в новой вкладке).
+const programLinks = [
   { to: '/about', key: 'about' },
   { to: '/curriculum', key: 'curriculum' },
   { to: '/teachers', key: 'teachers' },
   { to: '/career', key: 'career' },
+]
+const studentLinks = [
   { to: '/projects', key: 'projects' },
   { to: '/cases', key: 'cases' },
-  { to: '/news', key: 'news' },
-  { to: '/contacts', key: 'contacts' },
+  { href: 'https://www.college.edu.kg/student-life', key: 'studentLife' },
 ]
+const newsLink = { to: '/news', key: 'news' }
+const contactsLink = { to: '/contacts', key: 'contacts' }
+
+// Главное меню: у пункта со списком вместо to есть children
+const menu = [
+  { to: '/', key: 'home' },
+  { key: 'program', children: programLinks },
+  { key: 'students', children: studentLinks },
+  newsLink,
+  contactsLink,
+]
+
+// Ссылки на официальный сайт колледжа для подвала
+const collegeLinks = [
+  { href: 'https://www.college.edu.kg/admissions', key: 'admissions' },
+  { href: 'https://www.college.edu.kg/student-life', key: 'studentLife' },
+  { href: 'https://www.college.edu.kg/about', key: 'aboutCollege' },
+  { href: 'https://www.college.edu.kg/affiliations', key: 'partners' },
+]
+
+// Одна ссылка меню: страница сайта (NavLink) или внешний сайт (обычный <a>)
+function MenuLink({ item, onClick }) {
+  const { t } = useLang()
+  if (item.href) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+        {t.nav[item.key]} ↗
+      </a>
+    )
+  }
+  return (
+    <NavLink to={item.to} end={item.to === '/'} onClick={onClick}>
+      {t.nav[item.key]}
+    </NavLink>
+  )
+}
+
+// Кнопки WhatsApp и Instagram в шапке
+function HeaderButtons() {
+  const { t } = useLang()
+  return (
+    <div className="header-buttons">
+      <a className="btn btn-sm" href={contacts.whatsapp} target="_blank" rel="noopener noreferrer">
+        {t.header.whatsapp}
+      </a>
+      <a
+        className="btn btn-sm btn-outline"
+        href={contacts.instagram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Instagram: ${contacts.instagram.name}`}
+      >
+        {/* Значок Instagram: квадрат со скруглёнными углами, круг и точка */}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        {contacts.instagram.name}
+      </a>
+    </div>
+  )
+}
 
 // Кнопки переключателя: code — ключ в словаре, label — надпись на кнопке
 const languages = [
@@ -64,14 +128,32 @@ function Logo({ light = false }) {
 }
 
 function Header() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false) // открыто ли бургер-меню на телефоне
+  const [dropdown, setDropdown] = useState(null) // ключ открытого списка ('program', 'students') или null
   const { pathname } = useLocation()
   const { t } = useLang()
+  const navRef = useRef(null)
 
   // Прокручиваем страницу вверх при переходе
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
+  // Клик мимо меню закрывает открытый список
+  useEffect(() => {
+    if (!dropdown) return
+    const closeOnOutsideClick = (e) => {
+      if (!navRef.current.contains(e.target)) setDropdown(null)
+    }
+    document.addEventListener('click', closeOnOutsideClick)
+    return () => document.removeEventListener('click', closeOnOutsideClick)
+  }, [dropdown])
+
+  // Вызываем при клике на любую ссылку: переходим на страницу и закрываем меню
+  function closeMenu() {
+    setOpen(false)
+    setDropdown(null)
+  }
 
   return (
     <header className="header">
@@ -87,14 +169,35 @@ function Header() {
         >
           <span /><span /><span />
         </button>
-        <nav className={open ? 'nav open' : 'nav'}>
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === '/'} onClick={() => setOpen(false)}>
-              {t.nav[l.key]}
-            </NavLink>
-          ))}
-          {/* Переключатель внутри nav, поэтому он виден и в мобильном меню */}
-          <LanguageSwitcher />
+        <nav ref={navRef} className={open ? 'nav open' : 'nav'}>
+          {menu.map((item) => {
+            if (!item.children) return <MenuLink key={item.key} item={item} onClick={closeMenu} />
+
+            const isOpen = dropdown === item.key
+            // Пункт подсвечивается, если открыта одна из его страниц
+            const isActive = item.children.some((c) => c.to && pathname.startsWith(c.to))
+            return (
+              <div key={item.key} className="dropdown">
+                <button
+                  className={isActive ? 'dropdown-toggle active' : 'dropdown-toggle'}
+                  aria-expanded={isOpen}
+                  onClick={() => setDropdown(isOpen ? null : item.key)}
+                >
+                  {t.nav[item.key]} <span className="caret" aria-hidden="true">▾</span>
+                </button>
+                <div className={isOpen ? 'dropdown-menu open' : 'dropdown-menu'}>
+                  {item.children.map((c) => (
+                    <MenuLink key={c.key} item={c} onClick={closeMenu} />
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+          {/* Кнопки и переключатель внутри nav, поэтому они видны и в мобильном меню */}
+          <div className="header-actions">
+            <HeaderButtons />
+            <LanguageSwitcher />
+          </div>
         </nav>
       </div>
     </header>
@@ -114,14 +217,20 @@ function Footer() {
         </div>
         <div>
           <h4>{t.footer.sections}</h4>
-          {links.slice(1, 5).map((l) => (
-            <Link key={l.to} to={l.to}>{t.nav[l.key]}</Link>
+          {programLinks.map((l) => (
+            <MenuLink key={l.key} item={l} />
           ))}
         </div>
         <div>
           <h4>{t.footer.students}</h4>
-          {links.slice(5).map((l) => (
-            <Link key={l.to} to={l.to}>{t.nav[l.key]}</Link>
+          {[studentLinks[0], studentLinks[1], newsLink, contactsLink].map((l) => (
+            <MenuLink key={l.key} item={l} />
+          ))}
+        </div>
+        <div>
+          <h4>{t.footer.college}</h4>
+          {collegeLinks.map((l) => (
+            <MenuLink key={l.key} item={l} />
           ))}
         </div>
         <div>
