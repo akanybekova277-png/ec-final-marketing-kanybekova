@@ -116,6 +116,7 @@ export const translations = {
       text: 'События, достижения студентов и информация о поступлении.',
       back: '← Все новости',
       other: 'Другие новости',
+      instagram: 'Пост в Instagram',
     },
     contacts: {
       title: 'Контакты',
@@ -272,6 +273,7 @@ export const translations = {
       text: 'Events, student achievements and admission information.',
       back: '← All news',
       other: 'More news',
+      instagram: 'Instagram post',
     },
     contacts: {
       title: 'Contacts',
@@ -428,6 +430,7 @@ export const translations = {
       text: 'Иш-чаралар, студенттердин жетишкендиктери жана тапшыруу боюнча маалымат.',
       back: '← Бардык жаңылыктар',
       other: 'Башка жаңылыктар',
+      instagram: 'Instagramдагы пост',
     },
     contacts: {
       title: 'Байланыш',

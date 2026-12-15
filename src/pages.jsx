@@ -371,6 +371,10 @@ export function NewsItem() {
       <section className="section">
         <div className="container narrow article">
           {tr(item.body).map((p) => <p key={p}>{p}</p>)}
+          {/* Ссылка на пост в Instagram колледжа, открывается в новой вкладке */}
+          <a className="btn btn-outline" href={item.instagram} target="_blank" rel="noopener noreferrer">
+            {t.news.instagram}
+          </a>
         </div>
       </section>
       <section className="section alt">

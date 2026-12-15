@@ -1,6 +1,6 @@
 // Весь контент сайта в одном месте. Учебный план, профессии, цифры и контакты — с сайта
-// колледжа college.edu.kg, преподаватели — из списка колледжа. Проекты, кейсы и новости пока
-// демонстрационные (TODO).
+// колледжа college.edu.kg, преподаватели — из списка колледжа, новости — из Instagram колледжа.
+// Проекты и кейсы пока демонстрационные (TODO).
 //
 // Каждый текст — объект с тремя языками: { ru: '...', en: '...', ky: '...' }.
 // В компонентах текст на нужном языке достаём функцией tr(): tr(item.title).
@@ -419,191 +419,141 @@ export const cases = [
 export const newsCategories = {
   all: { ru: 'Все', en: 'All', ky: 'Баары' },
   events: { ru: 'События', en: 'Events', ky: 'Иш-чаралар' },
-  achievements: { ru: 'Достижения', en: 'Achievements', ky: 'Жетишкендиктер' },
-  admission: { ru: 'Поступление', en: 'Admission', ky: 'Тапшыруу' },
+  competitions: { ru: 'Олимпиады и конкурсы', en: 'Olympiads and contests', ky: 'Олимпиадалар жана сынактар' },
 }
 
-// TODO: заменить на реальные данные
+// Новости из Instagram колледжа @engineering.college.la.
+// body — абзацы текста, instagram — ссылка для кнопки «Пост в Instagram».
 export const news = [
   {
-    id: 'marketing-week-2026',
-    date: '2026-11-20',
+    id: 'ai-lecture',
+    date: '2026-12-07',
     category: 'events',
-    title: { ru: 'Неделя маркетинга в колледже', en: 'Marketing Week at the college', ky: 'Колледжде маркетинг жумалыгы' },
-    excerpt: {
-      ru: 'Пять дней мастер-классов от практиков digital-агентств и брендов.',
-      en: 'Five days of workshops by practitioners from digital agencies and brands.',
-      ky: 'Digital-агенттиктердин жана бренддердин практиктеринен беш күндүк мастер-класстар.',
-    },
-    body: {
-      ru: [
-        'С 16 по 20 ноября на направлении прошла Неделя маркетинга. Каждый день студенты встречались с практиками: специалистами по рекламе, дизайнерами и основателями брендов.',
-        'Участники разобрали реальные рекламные кампании, попробовали себя в роли таргетолога и защитили мини-проекты перед гостями.',
-        'Лучшие команды получили приглашения на стажировку в компании-партнёры.',
-      ],
-      en: [
-        'From November 16 to 20, the program held Marketing Week. Every day students met practitioners: advertising specialists, designers and brand founders.',
-        'Participants analyzed real ad campaigns, tried themselves as targeting specialists and presented mini-projects to the guests.',
-        'The best teams were invited to internships at partner companies.',
-      ],
-      ky: [
-        '16–20-ноябрда багытта Маркетинг жумалыгы өттү. Студенттер күн сайын практиктер менен жолугушту: жарнама адистери, дизайнерлер жана бренддердин негиздөөчүлөрү.',
-        'Катышуучулар чыныгы жарнамалык кампанияларды талдап, таргетолог ролунда өздөрүн сынап көрүштү жана мини-долбоорлорун коноктордун алдында коргошту.',
-        'Мыкты командалар өнөктөш компанияларга стажировкага чакыруу алышты.',
-      ],
-    },
-  },
-  {
-    id: 'case-cup-win',
-    date: '2026-10-05',
-    category: 'achievements',
+    instagram: 'https://www.instagram.com/engineering.college.la/',
     title: {
-      ru: 'Студенты заняли 1 место в кейс-чемпионате',
-      en: 'Students win 1st place in a case championship',
-      ky: 'Студенттер кейс-чемпионатта 1-орунду алышты',
+      ru: 'Открытая лекция «Как превращать идеи в продукты с помощью ИИ»',
+      en: 'Open lecture “How to turn ideas into products with AI”',
+      ky: '«Идеяларды ЖИнин жардамы менен продуктуларга кантип айландыруу керек» ачык лекциясы',
     },
     excerpt: {
-      ru: 'Команда студентов 3-го семестра победила в городском чемпионате по маркетинговым кейсам.',
-      en: 'A team of semester 3 students won the city marketing case championship.',
-      ky: '3-семестрдин студенттеринин командасы маркетингдик кейстер боюнча шаардык чемпионатта жеңди.',
+      ru: 'Зухра Акылбек кызы рассказала, как с помощью ИИ и вайбкодинга быстро превращать идеи в работающие продукты.',
+      en: 'Zukhra Akylbek kyzy explained how to quickly turn ideas into working products with AI and vibe coding.',
+      ky: 'Зухра Акылбек кызы ЖИ жана вайбкодинг аркылуу идеяларды иштеген продуктуларга тез айландыруу жөнүндө айтып берди.',
     },
     body: {
       ru: [
-        'Команда из четырёх студентов 3-го семестра заняла первое место в городском кейс-чемпионате среди колледжей и вузов.',
-        'За 48 часов ребята разработали стратегию продвижения нового продукта для местной компании и защитили её перед жюри.',
-        'Поздравляем победителей и их наставника!',
+        '8 декабря в 12:00 в аудитории 403 Инженерного колледжа прошла открытая лекция Зухры Акылбек кызы — AI Product Engineer, AI-консультанта и ментора по созданию цифровых продуктов.',
+        'Она больше 3 лет работает в продуктовой разработке, обучила вайбкодингу и AI-инструментам более 200 студентов и победила в 8+ хакатонах.',
+        'На лекции рассказали, как с помощью ИИ и вайбкодинга быстро превращать идеи в работающие продукты, даже без большого опыта в программировании. Приглашались все студенты и преподаватели.',
       ],
       en: [
-        'A team of four semester 3 students took first place in the city case championship among colleges and universities.',
-        'In 48 hours they developed a promotion strategy for a local company\'s new product and presented it to the jury.',
-        'Congratulations to the winners and their mentor!',
+        'On December 8 at 12:00, room 403 of the Engineering College hosted an open lecture by Zukhra Akylbek kyzy, an AI Product Engineer, AI consultant and mentor in building digital products.',
+        'She has worked in product development for more than 3 years, has taught vibe coding and AI tools to over 200 students and has won 8+ hackathons.',
+        'The lecture showed how to use AI and vibe coding to quickly turn ideas into working products, even without much programming experience. All students and teachers were invited.',
       ],
       ky: [
-        '3-семестрдин төрт студентинен турган команда колледждер жана жогорку окуу жайлар арасындагы шаардык кейс-чемпионатта биринчи орунду алды.',
-        '48 саатта алар жергиликтүү компаниянын жаңы продуктусун илгерилетүү стратегиясын иштеп чыгып, аны калыстар тобунун алдында коргошту.',
-        'Жеңүүчүлөрдү жана алардын насаатчысын куттуктайбыз!',
+        '8-декабрда саат 12:00дө Инженердик колледждин 403-аудиториясында AI Product Engineer, AI-консультант жана санариптик продуктуларды түзүү боюнча ментор Зухра Акылбек кызынын ачык лекциясы өттү.',
+        'Ал продуктуларды иштеп чыгууда 3 жылдан ашык иштейт, 200дөн ашык студентке вайбкодингди жана AI-куралдарды үйрөткөн жана 8+ хакатондо жеңген.',
+        'Лекцияда программалоо боюнча чоң тажрыйба жок болсо да, ЖИ жана вайбкодингдин жардамы менен идеяларды иштеген продуктуларга кантип тез айландырууга болору айтылды. Бардык студенттер жана мугалимдер чакырылган.',
       ],
     },
   },
   {
-    id: 'open-day-2027',
-    date: '2026-12-14',
-    category: 'admission',
-    title: {
-      ru: 'День открытых дверей для абитуриентов',
-      en: 'Open day for applicants',
-      ky: 'Абитуриенттер үчүн ачык эшиктер күнү',
-    },
-    excerpt: {
-      ru: 'Приглашаем школьников и родителей познакомиться с направлением.',
-      en: 'We invite school students and parents to get to know the program.',
-      ky: 'Окуучуларды жана ата-энелерди багыт менен таанышууга чакырабыз.',
-    },
-    body: {
-      ru: [
-        'Приходите на День открытых дверей: расскажем о программе, преподавателях и условиях поступления.',
-        'Вас ждут экскурсия по колледжу, мини-урок по маркетингу и встреча со студентами.',
-        'Участие бесплатное, регистрация через форму на странице «Контакты».',
-      ],
-      en: [
-        'Come to our Open Day: we will tell you about the program, the teachers and the admission requirements.',
-        'A tour of the college, a mini marketing lesson and a meeting with students are waiting for you.',
-        'Participation is free; register through the form on the Contacts page.',
-      ],
-      ky: [
-        'Ачык эшиктер күнүнө келиңиз: программа, мугалимдер жана тапшыруу шарттары жөнүндө айтып беребиз.',
-        'Сизди колледж боюнча экскурсия, маркетинг боюнча мини-сабак жана студенттер менен жолугушуу күтөт.',
-        'Катышуу акысыз, «Байланыш» барагындагы форма аркылуу катталыңыз.',
-      ],
-    },
-  },
-  {
-    id: 'practice-partners',
-    date: '2026-09-12',
+    id: 'malaysia-education-fair',
+    date: '2026-11-25',
     category: 'events',
+    instagram: 'https://www.instagram.com/engineering.college.la/',
     title: {
-      ru: 'Новые компании-партнёры для практики',
-      en: 'New partner companies for internships',
-      ky: 'Практика үчүн жаңы өнөктөш компаниялар',
+      ru: 'Выставка «Образование в Малайзии»',
+      en: '“Education in Malaysia” fair',
+      ky: '«Малайзиядагы билим берүү» көргөзмөсү',
     },
     excerpt: {
-      ru: 'Ещё пять компаний готовы принять наших студентов на стажировку.',
-      en: 'Five more companies are ready to host our students for internships.',
-      ky: 'Дагы беш компания биздин студенттерди стажировкага кабыл алууга даяр.',
+      ru: 'Представители университетов Малайзии рассказали студентам о возможностях учёбы за рубежом.',
+      en: 'Representatives of Malaysian universities told students about opportunities to study abroad.',
+      ky: 'Малайзиянын университеттеринин өкүлдөрү студенттерге чет өлкөдө окуу мүмкүнчүлүктөрү жөнүндө айтып беришти.',
     },
     body: {
       ru: [
-        'В этом учебном году к программе практики присоединились пять новых компаний: digital-агентство, сеть кофеен, интернет-магазин, IT-компания и медиа.',
-        'Студенты 3-го и 4-го семестров смогут пройти практику и получить первый опыт работы в команде.',
+        '25 ноября 2026 года в Engineering College LA прошла встреча с участием SECOM и представителей университетов Малайзии из QS World University Rankings 2027.',
+        'Свои программы представили Monash University Malaysia, University of Nottingham Malaysia, Universiti Teknologi PETRONAS, Taylor\'s University, Swinburne University of Technology Sarawak, Sunway University, INTI International University и Le Cordon Bleu Malaysia.',
+        'Студенты узнали о возможностях учёбы за рубежом.',
       ],
       en: [
-        'This academic year, five new companies joined the internship program: a digital agency, a coffee chain, an online store, an IT company and a media outlet.',
-        'Students in semesters 3 and 4 will be able to complete internships and gain their first experience of working in a team.',
+        'On November 25, 2026, Engineering College LA hosted a meeting with SECOM and representatives of Malaysian universities from the QS World University Rankings 2027.',
+        'Monash University Malaysia, University of Nottingham Malaysia, Universiti Teknologi PETRONAS, Taylor\'s University, Swinburne University of Technology Sarawak, Sunway University, INTI International University and Le Cordon Bleu Malaysia presented their programs.',
+        'Students learned about opportunities to study abroad.',
       ],
       ky: [
-        'Бул окуу жылында практика программасына беш жаңы компания кошулду: digital-агенттик, кофейнялар тармагы, интернет-дүкөн, IT-компания жана медиа.',
-        '3 жана 4-семестрдин студенттери практикадан өтүп, командада иштөөнүн биринчи тажрыйбасын алышат.',
+        '2026-жылдын 25-ноябрында Engineering College LAда SECOM жана QS World University Rankings 2027 рейтингине кирген Малайзия университеттеринин өкүлдөрү катышкан жолугушуу өттү.',
+        'Өз программаларын Monash University Malaysia, University of Nottingham Malaysia, Universiti Teknologi PETRONAS, Taylor\'s University, Swinburne University of Technology Sarawak, Sunway University, INTI International University жана Le Cordon Bleu Malaysia тааныштырды.',
+        'Студенттер чет өлкөдө окуу мүмкүнчүлүктөрү жөнүндө билишти.',
       ],
     },
   },
   {
-    id: 'admission-2027',
-    date: '2026-08-01',
-    category: 'admission',
+    id: 'math-olympiad',
+    date: '2026-10-22',
+    category: 'competitions',
+    instagram: 'https://www.instagram.com/engineering.college.la/',
     title: {
-      ru: 'Начался приём документов на 2027 год',
-      en: 'Admissions for 2027 are now open',
-      ky: '2027-жылга документтерди кабыл алуу башталды',
+      ru: 'Республиканская олимпиада по математике для 8–9 классов',
+      en: 'National math olympiad for grades 8–9',
+      ky: '8–9-класстар үчүн математика боюнча республикалык олимпиада',
     },
     excerpt: {
-      ru: 'Рассказываем, какие документы нужны и как подать заявку.',
-      en: 'Here is which documents you need and how to apply.',
-      ky: 'Кандай документтер керек жана арызды кантип берүү керектигин айтып беребиз.',
+      ru: 'Два тура, ноутбук за первое место и сертификаты всем участникам.',
+      en: 'Two rounds, a laptop for first place and certificates for all participants.',
+      ky: 'Эки тур, биринчи орун үчүн ноутбук жана бардык катышуучуларга сертификаттар.',
     },
     body: {
       ru: [
-        'Приём документов на направление «Маркетинг» открыт. Поступить можно после 9 или 11 класса.',
-        'Понадобятся: аттестат, паспорт или свидетельство о рождении, фото 3×4 и медицинская справка.',
-        'Если остались вопросы, задайте их через форму на странице «Контакты».',
+        'Инженерный колледж проводит республиканскую олимпиаду по математике для учеников 8–9 классов. Олимпиада проходит в 2 тура: первый — онлайн, финал — офлайн в колледже.',
+        'Призы: 1 место — ноутбук, 2 место — смартфон, 3 место — наушники. Учителя победителей получают денежные призы, финалисты — подарки, все участники — сертификаты, победители — грамоты.',
+        'Участие — 990 сом, регистрация до 25 ноября, ссылка в профиле Instagram колледжа.',
       ],
       en: [
-        'Admissions to the Marketing program are open. You can apply after grade 9 or grade 11.',
-        'You will need: a school certificate, a passport or birth certificate, a 3×4 photo and a medical certificate.',
-        'If you have any questions, ask them through the form on the Contacts page.',
+        'The Engineering College is holding a national math olympiad for students in grades 8–9. The olympiad has 2 rounds: the first is online, and the final is offline at the college.',
+        'Prizes: 1st place gets a laptop, 2nd place a smartphone, 3rd place headphones. The winners\' teachers receive cash prizes, finalists get gifts, all participants get certificates and the winners get diplomas.',
+        'The entry fee is 990 som. Registration is open until November 25; the link is in the college\'s Instagram profile.',
       ],
       ky: [
-        '«Маркетинг» багытына документтерди кабыл алуу ачык. 9 же 11-класстан кийин тапшырса болот.',
-        'Керектүү документтер: аттестат, паспорт же туулгандыгы тууралуу күбөлүк, 3×4 сүрөт жана медициналык маалымкат.',
-        'Суроолоруңуз калса, аларды «Байланыш» барагындагы форма аркылуу бериңиз.',
+        'Инженердик колледж 8–9-класстардын окуучулары үчүн математика боюнча республикалык олимпиада өткөрөт. Олимпиада 2 турдан турат: биринчиси — онлайн, финалы — колледжде офлайн.',
+        'Байгелер: 1-орун — ноутбук, 2-орун — смартфон, 3-орун — кулакчын. Жеңүүчүлөрдүн мугалимдери акчалай сыйлык, финалисттер — белек, бардык катышуучулар — сертификат, жеңүүчүлөр — грамота алышат.',
+        'Катышуу — 990 сом, каттоо 25-ноябрга чейин, шилтеме колледждин Instagram профилинде.',
       ],
     },
   },
   {
-    id: 'tiktok-million',
-    date: '2026-05-18',
-    category: 'achievements',
+    id: 'enactus-chess-cup',
+    date: '2026-10-17',
+    category: 'events',
+    instagram: 'https://www.instagram.com/engineering.college.la/',
     title: {
-      ru: 'Студенческий TikTok набрал миллион просмотров',
-      en: 'Student TikTok reaches a million views',
-      ky: 'Студенттик TikTok миллион көрүүгө жетти',
+      ru: 'Enactus Chess Cup 2026 — турнир по шахматам',
+      en: 'Enactus Chess Cup 2026 chess tournament',
+      ky: 'Enactus Chess Cup 2026 — шахмат боюнча турнир',
     },
     excerpt: {
-      ru: 'Учебный проект превратился в популярный аккаунт колледжа.',
-      en: 'A study project turned into the college\'s popular account.',
-      ky: 'Окуу долбоору колледждин популярдуу аккаунтуна айланды.',
+      ru: 'Онлайн-отбор на Lichess и офлайн-финал в колледже в двух лигах: любительской и профессиональной.',
+      en: 'An online qualifier on Lichess and an offline final at the college in two leagues: amateur and professional.',
+      ky: 'Lichessте онлайн тандоо жана колледжде офлайн финал, эки лигада: ышкыбоз жана профессионал.',
     },
     body: {
       ru: [
-        'Учебный проект по SMM вышел за рамки занятий: видео о студенческой жизни набрали более миллиона просмотров.',
-        'Теперь студенты ведут аккаунт колледжа вместе с преподавателем и учатся работать с реальной аудиторией.',
+        'Enactus Engineering College пригласил всех желающих на шахматный турнир Enactus Chess Cup 2026.',
+        '22 октября в 17:00 прошёл онлайн-отбор на платформе Lichess, 23 октября в 17:00 — офлайн-финал в Engineering College.',
+        'Были две лиги: любительская и профессиональная. Четыре лучших игрока каждой лиги прошли в финал. Призы — денежный приз и грамота, регистрационный взнос — 150 сом.',
       ],
       en: [
-        'A study SMM project went beyond the classroom: videos about student life gained more than a million views.',
-        'Now students run the college account together with a teacher and learn to work with a real audience.',
+        'Enactus Engineering College invited everyone to the Enactus Chess Cup 2026 chess tournament.',
+        'The online qualifier took place on Lichess on October 22 at 17:00, and the offline final was held at Engineering College on October 23 at 17:00.',
+        'There were two leagues: amateur and professional. The top four players of each league reached the final. The prizes were a cash prize and a diploma; the registration fee was 150 som.',
       ],
       ky: [
-        'SMM боюнча окуу долбоору сабактын чегинен чыкты: студенттик жашоо тууралуу видеолор миллиондон ашык көрүү топтоду.',
-        'Азыр студенттер колледждин аккаунтун мугалим менен бирге жүргүзүп, чыныгы аудитория менен иштөөнү үйрөнүшөт.',
+        'Enactus Engineering College каалагандардын баарын Enactus Chess Cup 2026 шахмат турнирине чакырды.',
+        '22-октябрда саат 17:00дө Lichess платформасында онлайн тандоо, 23-октябрда саат 17:00дө Engineering Collegeде офлайн финал өттү.',
+        'Эки лига болду: ышкыбоз жана профессионал. Ар бир лиганын эң мыкты төрт оюнчусу финалга чыкты. Байге — акчалай сыйлык жана грамота, каттоо төлөмү — 150 сом.',
       ],
     },
   },
