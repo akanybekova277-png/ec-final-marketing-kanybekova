@@ -45,7 +45,9 @@ function Logo() {
   const { t } = useLang()
   return (
     <>
-      <span className="logo-mark">M</span>
+      {/* Логотип лежит в public/images, поэтому путь начинается с /images.
+          alt пустой: название колледжа уже написано текстом рядом. */}
+      <img className="logo-img" src="/images/logo.png" alt="" width="44" height="44" />
       <span>
         {t.header.brand}
         <small>{t.header.college}</small>

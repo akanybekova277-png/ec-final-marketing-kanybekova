@@ -19,7 +19,7 @@ export const translations = {
     },
     header: {
       brand: 'Маркетинг',
-      college: 'Инженерный колледж',
+      college: 'Инженерный колледж Light Academy',
       menu: 'Меню',
       language: 'Язык сайта',
     },
@@ -28,7 +28,7 @@ export const translations = {
       sections: 'Разделы',
       students: 'Студентам',
       contacts: 'Контакты',
-      copyright: 'Направление «Маркетинг», Инженерный колледж',
+      copyright: 'Направление «Маркетинг», Инженерный колледж Light Academy',
     },
     common: {
       askQuestion: 'Задать вопрос',
@@ -169,7 +169,7 @@ export const translations = {
     },
     header: {
       brand: 'Marketing',
-      college: 'Engineering College',
+      college: 'Light Academy Engineering College',
       menu: 'Menu',
       language: 'Site language',
     },
@@ -178,7 +178,7 @@ export const translations = {
       sections: 'Sections',
       students: 'For students',
       contacts: 'Contacts',
-      copyright: 'Marketing program, Engineering College',
+      copyright: 'Marketing program, Light Academy Engineering College',
     },
     common: {
       askQuestion: 'Ask a question',
@@ -319,7 +319,7 @@ export const translations = {
     },
     header: {
       brand: 'Маркетинг',
-      college: 'Инженердик колледж',
+      college: 'Light Academy инженердик колледжи',
       menu: 'Меню',
       language: 'Сайттын тили',
     },
@@ -328,7 +328,7 @@ export const translations = {
       sections: 'Бөлүмдөр',
       students: 'Студенттерге',
       contacts: 'Байланыш',
-      copyright: '«Маркетинг» багыты, Инженердик колледж',
+      copyright: '«Маркетинг» багыты, Light Academy инженердик колледжи',
     },
     common: {
       askQuestion: 'Суроо берүү',
