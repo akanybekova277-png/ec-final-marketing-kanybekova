@@ -72,9 +72,7 @@ export const translations = {
       whatText2: 'На направлении «Маркетинг» Инженерного колледжа мы соединяем креатив и точный расчёт. Инженерный подход помогает студентам работать с данными, а творческие задачи — находить нестандартные идеи.',
       summaryTitle: 'Коротко о программе',
       summary: [
-        'Срок обучения — 2 года (4 семестра)',
-        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
-        'После 9 класса — плюс 1 год общеобразовательных предметов',
+        'Срок обучения — 3 года после 9 класса, 2 года после 11 класса',
         'Практика — 70% обучения',
         'Очно, в Бишкеке',
         'Диплом государственного образца',
@@ -82,7 +80,7 @@ export const translations = {
       whyTitle: 'Почему у нас',
       why: [
         { title: 'Практики, а не теоретики', text: 'Большинство преподавателей работают в маркетинге и приносят на занятия реальные задачи.' },
-        { title: 'Проекты с первого курса', text: 'Студенты работают с настоящими клиентами: местным бизнесом, фестивалями, стартапами.' },
+        { title: 'Проекты с первого семестра', text: 'Студенты работают с настоящими клиентами: местным бизнесом, фестивалями, стартапами.' },
         { title: 'Командная работа', text: 'Как в настоящем агентстве: у каждого своя роль — аналитик, дизайнер, копирайтер, менеджер.' },
       ],
       skillsTitle: 'Навыки выпускника',
@@ -230,9 +228,7 @@ export const translations = {
       whatText2: 'In the Marketing program of the Engineering College we combine creativity with precise calculation. The engineering approach helps students work with data, and creative tasks help them find unusual ideas.',
       summaryTitle: 'The program in brief',
       summary: [
-        'Duration: 2 years (4 semesters)',
-        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
-        'After grade 9: plus 1 year of general education subjects',
+        'Duration: 3 years after grade 9, 2 years after grade 11',
         'Practice makes up 70% of the program',
         'Full-time, in Bishkek',
         'State-recognized diploma',
@@ -240,7 +236,7 @@ export const translations = {
       whyTitle: 'Why study with us',
       why: [
         { title: 'Practitioners, not theorists', text: 'Most of our teachers work in marketing and bring real tasks to class.' },
-        { title: 'Projects from year one', text: 'Students work with real clients: local businesses, festivals and startups.' },
+        { title: 'Projects from semester one', text: 'Students work with real clients: local businesses, festivals and startups.' },
         { title: 'Teamwork', text: 'Just like in a real agency, everyone has a role: analyst, designer, copywriter, manager.' },
       ],
       skillsTitle: 'Graduate skills',
@@ -388,9 +384,7 @@ export const translations = {
       whatText2: 'Инженердик колледждин «Маркетинг» багытында биз чыгармачылык менен так эсепти айкалыштырабыз. Инженердик мамиле студенттерге маалыматтар менен иштөөгө, ал эми чыгармачыл тапшырмалар өзгөчө идеяларды табууга жардам берет.',
       summaryTitle: 'Программа жөнүндө кыскача',
       summary: [
-        'Окуу мөөнөтү — 2 жыл (4 семестр)',
-        // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
-        '9-класстан кийин — жалпы билим берүүчү предметтер боюнча дагы 1 жыл',
+        'Окуу мөөнөтү — 9-класстан кийин 3 жыл, 11-класстан кийин 2 жыл',
         'Практика — окуунун 70%',
         'Күндүзгү, Бишкекте',
         'Мамлекеттик үлгүдөгү диплом',
@@ -398,7 +392,7 @@ export const translations = {
       whyTitle: 'Эмне үчүн биз',
       why: [
         { title: 'Теоретиктер эмес, практиктер', text: 'Мугалимдердин көбү маркетингде иштешет жана сабакка чыныгы тапшырмаларды алып келишет.' },
-        { title: 'Биринчи курстан тартып долбоорлор', text: 'Студенттер чыныгы кардарлар менен иштешет: жергиликтүү бизнес, фестивалдар, стартаптар.' },
+        { title: 'Биринчи семестрден тартып долбоорлор', text: 'Студенттер чыныгы кардарлар менен иштешет: жергиликтүү бизнес, фестивалдар, стартаптар.' },
         { title: 'Командалык иш', text: 'Чыныгы агенттиктегидей: ар кимдин өз ролу бар — аналитик, дизайнер, копирайтер, менеджер.' },
       ],
       skillsTitle: 'Бүтүрүүчүнүн көндүмдөрү',

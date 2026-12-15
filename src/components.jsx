@@ -53,28 +53,22 @@ function MenuLink({ item, onClick }) {
   )
 }
 
-// Кнопки WhatsApp и Instagram в шапке
-function HeaderButtons() {
+// Кнопки WhatsApp и Instagram: в шапке и на странице «Контакты»
+export function ContactButtons() {
   const { t } = useLang()
   return (
-    <div className="header-buttons">
-      <a className="btn btn-sm" href={contacts.whatsapp} target="_blank" rel="noopener noreferrer">
+    <div className="contact-buttons">
+      <a className="btn" href={contacts.whatsapp} target="_blank" rel="noopener noreferrer">
         {t.header.whatsapp}
       </a>
-      <a
-        className="btn btn-sm btn-outline"
-        href={contacts.instagram.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Instagram: ${contacts.instagram.name}`}
-      >
+      <a className="btn btn-outline" href={contacts.instagram.url} target="_blank" rel="noopener noreferrer">
         {/* Значок Instagram: квадрат со скруглёнными углами, круг и точка */}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
         </svg>
-        {contacts.instagram.name}
+        Instagram {contacts.instagram.name}
       </a>
     </div>
   )
@@ -157,6 +151,12 @@ function Header() {
 
   return (
     <header className="header">
+      {/* Тонкая полоса над шапкой: видна только на экранах, где кнопки не помещаются в меню */}
+      <div className="topbar">
+        <div className="container">
+          <ContactButtons />
+        </div>
+      </div>
       <div className="container header-inner">
         <Link to="/" className="logo">
           <Logo />
@@ -195,7 +195,7 @@ function Header() {
           })}
           {/* Кнопки и переключатель внутри nav, поэтому они видны и в мобильном меню */}
           <div className="header-actions">
-            <HeaderButtons />
+            <ContactButtons />
             <LanguageSwitcher />
           </div>
         </nav>

@@ -13,8 +13,8 @@ export function formatDate(iso, locale = 'ru-RU') {
 
 // Цифры с сайта колледжа college.edu.kg
 export const stats = [
-  { value: 2, suffix: '', label: { ru: 'года обучения', en: 'years of study', ky: 'жыл окуу' } },
-  { value: 120, suffix: '', label: { ru: 'мест в наборе 2026 года', en: 'places in the 2026 intake', ky: '2026-жылкы кабыл алуудагы орун' } },
+  { value: 3, suffix: '', label: { ru: 'года обучения (после 9 класса)', en: 'years of study (after grade 9)', ky: 'жыл окуу (9-класстан кийин)' } },
+  { value: 120, suffix: '', label: { ru: 'мест в наборе', en: 'places in the intake', ky: 'кабыл алуудагы орун' } },
   { value: 62, suffix: '', label: { ru: 'компании-партнёра нанимают выпускников', en: 'partner companies hire graduates', ky: 'өнөктөш компания бүтүрүүчүлөрдү жумушка алат' } },
   { value: 87, suffix: '%', label: { ru: 'выпускников работают в течение 6 месяцев', en: 'of graduates are employed within 6 months', ky: 'бүтүрүүчүлөр 6 айдын ичинде жумушка орношот' } },
 ]
@@ -80,7 +80,6 @@ export const skills = [
 // Первым идёт подготовительный год — только для тех, кто поступает после 9 класса.
 // step — что написано в кружке слева, subjects — список предметов на каждом языке
 export const curriculum = [
-  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     step: '+1',
     year: { ru: 'Подготовительный год', en: 'Foundation year', ky: 'Даярдоо жылы' },
@@ -249,8 +248,6 @@ export const projects = [
   {
     title: { ru: 'Ребрендинг кофейни «Зерно»', en: 'Rebranding of the Zerno coffee shop', ky: '«Зерно» кофейнясынын ребрендинги' },
     category: 'branding',
-    year: 2026,
-    team: { ru: '3 курс', en: 'Year 3', ky: '3-курс' },
     text: {
       ru: 'Новый логотип, фирменные цвета и упаковка для небольшой кофейни.',
       en: 'A new logo, brand colors and packaging for a small coffee shop.',
@@ -261,8 +258,6 @@ export const projects = [
   {
     title: { ru: 'Instagram для книжного магазина', en: 'Instagram for a bookstore', ky: 'Китеп дүкөнү үчүн Instagram' },
     category: 'smm',
-    year: 2026,
-    team: { ru: '2 курс', en: 'Year 2', ky: '2-курс' },
     text: {
       ru: 'Контент-план на 3 месяца: аудитория аккаунта выросла в 2,5 раза.',
       en: 'A 3-month content plan: the account\'s audience grew 2.5 times.',
@@ -273,8 +268,6 @@ export const projects = [
   {
     title: { ru: 'Опрос: как студенты выбирают колледж', en: 'Survey: how students choose a college', ky: 'Сурамжылоо: студенттер колледжди кантип тандашат' },
     category: 'research',
-    year: 2025,
-    team: { ru: '2 курс', en: 'Year 2', ky: '2-курс' },
     text: {
       ru: 'Анкетирование 400 школьников и анализ ответов в Excel.',
       en: 'A survey of 400 school students and analysis of the answers in Excel.',
@@ -285,8 +278,6 @@ export const projects = [
   {
     title: { ru: 'Таргет для фитнес-студии', en: 'Targeted ads for a fitness studio', ky: 'Фитнес-студия үчүн таргет' },
     category: 'ads',
-    year: 2026,
-    team: { ru: '3 курс', en: 'Year 3', ky: '3-курс' },
     text: {
       ru: 'Рекламная кампания в Instagram: 180 заявок за месяц.',
       en: 'An Instagram ad campaign: 180 leads in a month.',
@@ -297,8 +288,6 @@ export const projects = [
   {
     title: { ru: 'TikTok для колледжа', en: 'TikTok for the college', ky: 'Колледж үчүн TikTok' },
     category: 'smm',
-    year: 2025,
-    team: { ru: '1–3 курс', en: 'Years 1–3', ky: '1–3-курстар' },
     text: {
       ru: 'Серия коротких видео о студенческой жизни: 1 млн просмотров.',
       en: 'A series of short videos about student life: 1 million views.',
@@ -309,8 +298,6 @@ export const projects = [
   {
     title: { ru: 'Фирменный стиль эко-фестиваля', en: 'Brand identity for an eco festival', ky: 'Эко-фестивалдын фирмалык стили' },
     category: 'branding',
-    year: 2025,
-    team: { ru: '4 курс', en: 'Year 4', ky: '4-курс' },
     text: {
       ru: 'Айдентика, афиши и мерч для городского фестиваля.',
       en: 'Identity, posters and merch for a city festival.',
@@ -321,8 +308,6 @@ export const projects = [
   {
     title: { ru: 'Анализ рынка доставки еды', en: 'Food delivery market analysis', ky: 'Тамак жеткирүү рыногун талдоо' },
     category: 'research',
-    year: 2026,
-    team: { ru: '4 курс', en: 'Year 4', ky: '4-курс' },
     text: {
       ru: 'Сравнение сервисов, портреты клиентов и рекомендации для стартапа.',
       en: 'A comparison of services, customer profiles and recommendations for a startup.',
@@ -333,8 +318,6 @@ export const projects = [
   {
     title: { ru: 'Акция «Back to school»', en: 'Back to School campaign', ky: '«Back to school» акциясы' },
     category: 'ads',
-    year: 2025,
-    team: { ru: '3 курс', en: 'Year 3', ky: '3-курс' },
     text: {
       ru: 'Офлайн- и онлайн-продвижение для магазина канцтоваров.',
       en: 'Offline and online promotion for a stationery store.',
@@ -480,23 +463,23 @@ export const news = [
       ky: 'Студенттер кейс-чемпионатта 1-орунду алышты',
     },
     excerpt: {
-      ru: 'Команда 3 курса победила в городском чемпионате по маркетинговым кейсам.',
-      en: 'A team of third-year students won the city marketing case championship.',
-      ky: '3-курстун командасы маркетингдик кейстер боюнча шаардык чемпионатта жеңди.',
+      ru: 'Команда студентов 3-го семестра победила в городском чемпионате по маркетинговым кейсам.',
+      en: 'A team of semester 3 students won the city marketing case championship.',
+      ky: '3-семестрдин студенттеринин командасы маркетингдик кейстер боюнча шаардык чемпионатта жеңди.',
     },
     body: {
       ru: [
-        'Команда из четырёх студентов 3 курса заняла первое место в городском кейс-чемпионате среди колледжей и вузов.',
+        'Команда из четырёх студентов 3-го семестра заняла первое место в городском кейс-чемпионате среди колледжей и вузов.',
         'За 48 часов ребята разработали стратегию продвижения нового продукта для местной компании и защитили её перед жюри.',
         'Поздравляем победителей и их наставника!',
       ],
       en: [
-        'A team of four third-year students took first place in the city case championship among colleges and universities.',
+        'A team of four semester 3 students took first place in the city case championship among colleges and universities.',
         'In 48 hours they developed a promotion strategy for a local company\'s new product and presented it to the jury.',
         'Congratulations to the winners and their mentor!',
       ],
       ky: [
-        '3-курстун төрт студентинен турган команда колледждер жана жогорку окуу жайлар арасындагы шаардык кейс-чемпионатта биринчи орунду алды.',
+        '3-семестрдин төрт студентинен турган команда колледждер жана жогорку окуу жайлар арасындагы шаардык кейс-чемпионатта биринчи орунду алды.',
         '48 саатта алар жергиликтүү компаниянын жаңы продуктусун илгерилетүү стратегиясын иштеп чыгып, аны калыстар тобунун алдында коргошту.',
         'Жеңүүчүлөрдү жана алардын насаатчысын куттуктайбыз!',
       ],
@@ -551,15 +534,15 @@ export const news = [
     body: {
       ru: [
         'В этом учебном году к программе практики присоединились пять новых компаний: digital-агентство, сеть кофеен, интернет-магазин, IT-компания и медиа.',
-        'Студенты 3 и 4 курсов смогут пройти практику и получить первый опыт работы в команде.',
+        'Студенты 3-го и 4-го семестров смогут пройти практику и получить первый опыт работы в команде.',
       ],
       en: [
         'This academic year, five new companies joined the internship program: a digital agency, a coffee chain, an online store, an IT company and a media outlet.',
-        'Third- and fourth-year students will be able to complete internships and gain their first experience of working in a team.',
+        'Students in semesters 3 and 4 will be able to complete internships and gain their first experience of working in a team.',
       ],
       ky: [
         'Бул окуу жылында практика программасына беш жаңы компания кошулду: digital-агенттик, кофейнялар тармагы, интернет-дүкөн, IT-компания жана медиа.',
-        '3 жана 4-курстун студенттери практикадан өтүп, командада иштөөнүн биринчи тажрыйбасын алышат.',
+        '3 жана 4-семестрдин студенттери практикадан өтүп, командада иштөөнүн биринчи тажрыйбасын алышат.',
       ],
     },
   },
@@ -627,22 +610,20 @@ export const news = [
 ]
 
 export const faq = [
-  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     q: { ru: 'Кто может поступить на направление?', en: 'Who can apply to the program?', ky: 'Багытка ким тапшыра алат?' },
     a: {
-      ru: 'Выпускники 9 и 11 классов. После 9 класса сначала идёт год общеобразовательных предметов. Специальной подготовки не нужно — всему научим с нуля.',
-      en: 'Graduates of grades 9 and 11. After grade 9, you first take a year of general education subjects. No special preparation is needed: we will teach you everything from scratch.',
-      ky: '9 жана 11-класстардын бүтүрүүчүлөрү. 9-класстан кийин адегенде бир жыл жалпы билим берүүчү предметтер окулат. Атайын даярдык керек эмес — баарын нөлдөн үйрөтөбүз.',
+      ru: 'Выпускники 9 и 11 классов. После 9 класса обучение длится 3 года, после 11 класса — 2 года. Специальной подготовки не нужно — всему научим с нуля.',
+      en: 'Graduates of grades 9 and 11. After grade 9 the program takes 3 years, after grade 11 it takes 2 years. No special preparation is needed: we will teach you everything from scratch.',
+      ky: '9 жана 11-класстардын бүтүрүүчүлөрү. 9-класстан кийин окуу 3 жыл, 11-класстан кийин 2 жыл созулат. Атайын даярдык керек эмес — баарын нөлдөн үйрөтөбүз.',
     },
   },
-  // TODO: уточнить у колледжа — на college.edu.kg нет подготовительного года (написано только «Выпускники 9 или 11 класса»)
   {
     q: { ru: 'Сколько длится обучение?', en: 'How long does the program take?', ky: 'Окуу канча убакытка созулат?' },
     a: {
-      ru: '2 года (4 семестра), очно в Бишкеке. Для поступающих после 9 класса — плюс 1 год.',
-      en: '2 years (4 semesters), full-time in Bishkek. Applicants after grade 9 study 1 more year.',
-      ky: '2 жыл (4 семестр), күндүзгү, Бишкекте. 9-класстан кийин тапшыргандар үчүн — дагы 1 жыл.',
+      ru: '3 года после 9 класса, 2 года после 11 класса. Очно, в Бишкеке.',
+      en: '3 years after grade 9, 2 years after grade 11. Full-time, in Bishkek.',
+      ky: '9-класстан кийин 3 жыл, 11-класстан кийин 2 жыл. Күндүзгү, Бишкекте.',
     },
   },
   {
@@ -684,7 +665,7 @@ export const contacts = {
   phone: '+996 226 14 22 22',
   // Кнопки в шапке: чат WhatsApp и страница Instagram
   whatsapp: 'https://wa.me/996226142222',
-  instagram: { name: 'engineering.college.la', url: 'https://www.instagram.com/engineering.college.la/' },
+  instagram: { name: '@engineering.college.la', url: 'https://www.instagram.com/engineering.college.la/' },
   social: [
     { name: 'Instagram', url: 'https://www.instagram.com/engineering.college.la/' },
     { name: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=996226142222' },

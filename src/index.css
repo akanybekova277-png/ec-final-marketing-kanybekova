@@ -73,7 +73,7 @@ img { max-width: 100%; }
   border-bottom: 1px solid var(--border);
 }
 /* Шапка шире остального контента: в ней меню, две кнопки и переключатель языка */
-.header .container { width: min(1380px, 100% - 32px); }
+.header .container { width: min(1480px, 100% - 32px); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
 .logo {
   display: flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; line-height: 1.15;
@@ -116,10 +116,21 @@ img { max-width: 100%; }
 
 /* Справа: кнопки WhatsApp и Instagram, потом переключатель языка */
 .header-actions { display: flex; align-items: center; margin-left: 10px; }
-.header-buttons { display: flex; gap: 8px; }
-.nav .btn-sm { display: inline-flex; align-items: center; padding: 9px 12px; font-size: 0.82rem; gap: 6px; color: #fff; }
-.nav .btn-sm.btn-outline { color: var(--primary); }
-.nav .btn-sm.btn-outline:hover { color: #fff; }
+
+/* Кнопки WhatsApp и Instagram (шапка и страница «Контакты») */
+.contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-buttons .btn { display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+.contact-buttons .btn-outline { color: var(--primary); }
+.contact-buttons .btn:hover { color: #fff; }
+/* В шапке кнопки поменьше */
+.header .contact-buttons { flex-wrap: nowrap; gap: 8px; }
+.header .contact-buttons .btn { padding: 9px 12px; font-size: 0.82rem; white-space: nowrap; }
+.contact-list .contact-buttons { margin-top: 8px; }
+
+/* Тонкая полоса над шапкой: по умолчанию спрятана */
+.topbar { display: none; background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 6px 0; }
+.topbar .container { display: flex; justify-content: flex-end; }
+.topbar .contact-buttons .btn { padding: 5px 12px; font-size: 0.78rem; }
 .lang-switch { display: flex; gap: 2px; margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--border); }
 .lang-switch button {
   border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--muted);
@@ -340,7 +351,15 @@ img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 
 /* Адаптив */
-@media (max-width: 1400px) {
+/* Средние экраны: кнопки не помещаются в строку меню — переносим их в полосу над шапкой */
+@media (max-width: 1519px) {
+  .topbar { display: block; }
+  .header-actions .contact-buttons { display: none; }
+}
+/* Узкие экраны: бургер-меню, кнопки внутри него, полосы над шапкой нет */
+@media (max-width: 1200px) {
+  .topbar { display: none; }
+  .header-actions .contact-buttons { display: flex; flex-direction: column; }
   .burger { display: block; }
   .nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
@@ -363,8 +382,7 @@ img { max-width: 100%; }
     border: 0; box-shadow: none; background: none;
   }
   .header-actions { flex-direction: column; align-items: stretch; gap: 12px; margin: 16px 0 0; }
-  .header-buttons { flex-direction: column; }
-  .nav .btn-sm { padding: 12px 16px; font-size: 0.9rem; }
+  .header .contact-buttons .btn { padding: 12px 16px; font-size: 0.9rem; justify-content: center; }
   .lang-switch { align-self: flex-start; margin: 0; padding-left: 0; border-left: 0; }
 }
 @media (max-width: 900px) {
@@ -380,6 +398,8 @@ img { max-width: 100%; }
   .form-card { position: static; }
 }
 @media (max-width: 600px) {
+  .contact-buttons { flex-direction: column; align-items: stretch; }
+  .contact-buttons .btn { justify-content: center; }
   .grid-3, .steps, .footer-inner { grid-template-columns: 1fr; }
   .hero { padding: 44px 0 64px; }
   .section { padding: 56px 0; }

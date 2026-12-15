@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader, SocialLinks } from './components.jsx'
+import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader, ContactButtons } from './components.jsx'
 import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
   photos, projectCategories, projects, skills, stats, steps, teachers,
@@ -32,7 +32,6 @@ function ProjectCard({ p }) {
       <div className="project-body">
         <h3>{tr(p.title)}</h3>
         <p>{tr(p.text)}</p>
-        <div className="muted small">{tr(p.team)} · {p.year}</div>
       </div>
     </article>
   )
@@ -443,7 +442,7 @@ export function Contacts() {
             <ul className="contact-list">
               <li><strong>{t.contacts.address}</strong>{tr(contacts.address)}</li>
               <li><strong>{t.contacts.phone}</strong><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
-              <li><strong>{t.contacts.social}</strong><SocialLinks /></li>
+              <li><strong>{t.contacts.social}</strong><ContactButtons /></li>
             </ul>
             <Map />
             <h3 className="faq-title">{t.contacts.faqTitle}</h3>
