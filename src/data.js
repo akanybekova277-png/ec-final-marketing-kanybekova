@@ -1,5 +1,5 @@
-// Весь контент сайта в одном месте. Люди, проекты и новости — демонстрационные,
-// их нужно заменить на реальные данные колледжа.
+// Весь контент сайта в одном месте. Учебный план, профессии, цифры и контакты — с сайта
+// колледжа college.edu.kg. Преподаватели, проекты, кейсы и новости пока демонстрационные (TODO).
 //
 // Каждый текст — объект с тремя языками: { ru: '...', en: '...', ky: '...' }.
 // В компонентах текст на нужном языке достаём функцией tr(): tr(item.title).
@@ -10,12 +10,12 @@ export function formatDate(iso, locale = 'ru-RU') {
   return new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-// TODO: заменить на реальные данные
+// Цифры с сайта колледжа college.edu.kg
 export const stats = [
-  { value: 4, suffix: '', label: { ru: 'года обучения', en: 'years of study', ky: 'жыл окуу' } },
-  { value: 120, suffix: '+', label: { ru: 'студентов на направлении', en: 'students in the program', ky: 'багыттагы студенттер' } },
-  { value: 35, suffix: '', label: { ru: 'компаний-партнёров', en: 'partner companies', ky: 'өнөктөш компания' } },
-  { value: 87, suffix: '%', label: { ru: 'выпускников работают по профессии', en: 'of graduates work in their field', ky: 'бүтүрүүчүлөр адистиги боюнча иштешет' } },
+  { value: 2, suffix: '', label: { ru: 'года обучения', en: 'years of study', ky: 'жыл окуу' } },
+  { value: 120, suffix: '', label: { ru: 'мест в наборе 2026 года', en: 'places in the 2026 intake', ky: '2026-жылкы кабыл алуудагы орун' } },
+  { value: 62, suffix: '', label: { ru: 'компании-партнёра нанимают выпускников', en: 'partner companies hire graduates', ky: 'өнөктөш компания бүтүрүүчүлөрдү жумушка алат' } },
+  { value: 87, suffix: '%', label: { ru: 'выпускников работают в течение 6 месяцев', en: 'of graduates are employed within 6 months', ky: 'бүтүрүүчүлөр 6 айдын ичинде жумушка орношот' } },
 ]
 
 export const skills = [
@@ -75,42 +75,58 @@ export const skills = [
   },
 ]
 
-// subjects — список предметов на каждом языке
+// Учебный план с сайта колледжа: 4 семестра.
+// Первым идёт подготовительный год — только для тех, кто поступает после 9 класса.
+// step — что написано в кружке слева, subjects — список предметов на каждом языке
 export const curriculum = [
   {
-    year: { ru: '1 курс', en: 'Year 1', ky: '1-курс' },
+    step: '+1',
+    year: { ru: 'Подготовительный год', en: 'Foundation year', ky: 'Даярдоо жылы' },
+    focus: { ru: 'Для поступающих после 9 класса', en: 'For applicants after grade 9', ky: '9-класстан кийин тапшыргандар үчүн' },
+    subjects: {
+      ru: ['Общеобразовательные предметы'],
+      en: ['General education subjects'],
+      ky: ['Жалпы билим берүүчү предметтер'],
+    },
+  },
+  {
+    step: '1',
+    year: { ru: 'Семестр 1', en: 'Semester 1', ky: '1-семестр' },
     focus: { ru: 'Основы', en: 'Fundamentals', ky: 'Негиздер' },
     subjects: {
-      ru: ['Введение в маркетинг', 'Основы экономики', 'Деловая коммуникация', 'Информатика и Excel', 'Английский язык'],
-      en: ['Introduction to Marketing', 'Fundamentals of Economics', 'Business Communication', 'Computer Science and Excel', 'English'],
-      ky: ['Маркетингге киришүү', 'Экономиканын негиздери', 'Иштиктүү коммуникация', 'Информатика жана Excel', 'Англис тили'],
+      ru: ['Основы маркетинга', 'Копирайтинг', 'SMM', 'Английский для маркетинга'],
+      en: ['Marketing Fundamentals', 'Copywriting', 'SMM', 'English for Marketing'],
+      ky: ['Маркетингдин негиздери', 'Копирайтинг', 'SMM', 'Маркетинг үчүн англис тили'],
     },
   },
   {
-    year: { ru: '2 курс', en: 'Year 2', ky: '2-курс' },
-    focus: { ru: 'Инструменты', en: 'Tools', ky: 'Куралдар' },
-    subjects: {
-      ru: ['Маркетинговые исследования', 'Поведение потребителей', 'Графический дизайн (Figma, Canva)', 'Копирайтинг', 'Статистика'],
-      en: ['Marketing Research', 'Consumer Behavior', 'Graphic Design (Figma, Canva)', 'Copywriting', 'Statistics'],
-      ky: ['Маркетингдик изилдөөлөр', 'Керектөөчүлөрдүн жүрүм-туруму', 'Графикалык дизайн (Figma, Canva)', 'Копирайтинг', 'Статистика'],
-    },
-  },
-  {
-    year: { ru: '3 курс', en: 'Year 3', ky: '3-курс' },
+    step: '2',
+    year: { ru: 'Семестр 2', en: 'Semester 2', ky: '2-семестр' },
     focus: { ru: 'Цифровой маркетинг', en: 'Digital Marketing', ky: 'Санариптик маркетинг' },
     subjects: {
-      ru: ['SMM и контент-маркетинг', 'Таргетированная реклама', 'Веб-аналитика', 'Брендинг', 'Учебная практика в компании'],
-      en: ['SMM and Content Marketing', 'Targeted Advertising', 'Web Analytics', 'Branding', 'Training Internship at a Company'],
-      ky: ['SMM жана контент-маркетинг', 'Таргеттелген жарнама', 'Веб-аналитика', 'Брендинг', 'Компаниядагы окуу практикасы'],
+      ru: ['Performance-реклама', 'SEO и контент-маркетинг', 'Аналитика данных', 'Проект: кампания бренда'],
+      en: ['Performance Advertising', 'SEO and Content Marketing', 'Data Analytics', 'Project: Brand Campaign'],
+      ky: ['Performance-жарнама', 'SEO жана контент-маркетинг', 'Маалыматтарды талдоо', 'Долбоор: бренддин кампаниясы'],
     },
   },
   {
-    year: { ru: '4 курс', en: 'Year 4', ky: '4-курс' },
-    focus: { ru: 'Профессия', en: 'Profession', ky: 'Кесип' },
+    step: '3',
+    year: { ru: 'Семестр 3', en: 'Semester 3', ky: '3-семестр' },
+    focus: { ru: 'Бренд', en: 'Brand', ky: 'Бренд' },
     subjects: {
-      ru: ['Стратегический маркетинг', 'Управление проектами', 'Предпринимательство', 'Производственная практика', 'Дипломный проект'],
-      en: ['Strategic Marketing', 'Project Management', 'Entrepreneurship', 'Work Placement', 'Graduation Project'],
-      ky: ['Стратегиялык маркетинг', 'Долбоорлорду башкаруу', 'Ишкердик', 'Өндүрүштүк практика', 'Дипломдук долбоор'],
+      ru: ['Брендинг и позиционирование', 'Поведение потребителей', 'Медиапланирование', 'Email-маркетинг'],
+      en: ['Branding and Positioning', 'Consumer Behavior', 'Media Planning', 'Email Marketing'],
+      ky: ['Брендинг жана позициялоо', 'Керектөөчүлөрдүн жүрүм-туруму', 'Медиапландоо', 'Email-маркетинг'],
+    },
+  },
+  {
+    step: '4',
+    year: { ru: 'Семестр 4', en: 'Semester 4', ky: '4-семестр' },
+    focus: { ru: 'Индустрия', en: 'Industry', ky: 'Индустрия' },
+    subjects: {
+      ru: ['Стажировка у партнёра', 'Дипломный проект', 'Портфолио кампаний', 'Demo Day'],
+      en: ['Internship at a Partner Company', 'Graduation Project', 'Campaign Portfolio', 'Demo Day'],
+      ky: ['Өнөктөш компанияда стажировка', 'Дипломдук долбоор', 'Кампаниялар портфолиосу', 'Demo Day'],
     },
   },
 ]
@@ -161,11 +177,10 @@ export const teachers = [
   },
 ]
 
-// TODO: заменить на реальные данные
+// Профессии — как на сайте колледжа. Описание — коротко, чем занимается специалист.
 export const careers = [
   {
-    title: { ru: 'SMM-специалист', en: 'SMM specialist', ky: 'SMM-адис' },
-    salary: { ru: 'от 30 000 сом', en: 'from 30,000 som', ky: '30 000 сомдон' },
+    title: { ru: 'SMM-менеджер', en: 'SMM manager', ky: 'SMM-менеджер' },
     text: {
       ru: 'Ведёт соцсети бренда, придумывает контент и общается с аудиторией.',
       en: 'Runs a brand\'s social media, creates content and talks to the audience.',
@@ -173,26 +188,15 @@ export const careers = [
     },
   },
   {
-    title: { ru: 'Таргетолог', en: 'Targeting specialist', ky: 'Таргетолог' },
-    salary: { ru: 'от 35 000 сом', en: 'from 35,000 som', ky: '35 000 сомдон' },
+    title: { ru: 'Performance-маркетолог', en: 'Performance marketer', ky: 'Performance-маркетолог' },
     text: {
-      ru: 'Настраивает рекламу в Instagram, Facebook и TikTok и отвечает за заявки.',
-      en: 'Sets up ads on Instagram, Facebook and TikTok and is responsible for leads.',
-      ky: 'Instagram, Facebook жана TikTok\'то жарнама жөндөйт жана өтүнмөлөр үчүн жооп берет.',
-    },
-  },
-  {
-    title: { ru: 'Маркетолог-аналитик', en: 'Marketing analyst', ky: 'Маркетолог-аналитик' },
-    salary: { ru: 'от 40 000 сом', en: 'from 40,000 som', ky: '40 000 сомдон' },
-    text: {
-      ru: 'Разбирается в цифрах: откуда приходят клиенты и что приносит прибыль.',
-      en: 'Understands the numbers: where customers come from and what brings profit.',
-      ky: 'Сандарды түшүнөт: кардарлар кайдан келет жана эмне киреше алып келет.',
+      ru: 'Запускает рекламные кампании и отвечает за измеримый результат: заявки и продажи.',
+      en: 'Runs ad campaigns and is responsible for measurable results: leads and sales.',
+      ky: 'Жарнамалык кампанияларды жүргүзөт жана өлчөнүүчү натыйжа үчүн жооп берет: өтүнмөлөр жана сатуулар.',
     },
   },
   {
     title: { ru: 'Бренд-менеджер', en: 'Brand manager', ky: 'Бренд-менеджер' },
-    salary: { ru: 'от 50 000 сом', en: 'from 50,000 som', ky: '50 000 сомдон' },
     text: {
       ru: 'Отвечает за образ бренда, упаковку, рекламные кампании и позиционирование.',
       en: 'Responsible for the brand image, packaging, ad campaigns and positioning.',
@@ -200,21 +204,19 @@ export const careers = [
     },
   },
   {
-    title: { ru: 'Контент-менеджер', en: 'Content manager', ky: 'Контент-менеджер' },
-    salary: { ru: 'от 25 000 сом', en: 'from 25,000 som', ky: '25 000 сомдон' },
+    title: { ru: 'Контент-маркетолог', en: 'Content marketer', ky: 'Контент-маркетолог' },
     text: {
-      ru: 'Пишет тексты, готовит визуал и наполняет сайт и соцсети.',
-      en: 'Writes copy, prepares visuals and fills the website and social media.',
-      ky: 'Текст жазат, визуал даярдайт жана сайтты, социалдык тармактарды толтурат.',
+      ru: 'Пишет тексты, готовит визуал и строит контент-стратегию бренда.',
+      en: 'Writes copy, prepares visuals and builds the brand\'s content strategy.',
+      ky: 'Текст жазат, визуал даярдайт жана бренддин контент-стратегиясын түзөт.',
     },
   },
   {
-    title: { ru: 'Предприниматель', en: 'Entrepreneur', ky: 'Ишкер' },
-    salary: { ru: 'без потолка', en: 'no limit', ky: 'чеги жок' },
+    title: { ru: 'Маркетинг-аналитик', en: 'Marketing analyst', ky: 'Маркетинг-аналитик' },
     text: {
-      ru: 'Запускает собственный бизнес и сам продвигает свой продукт.',
-      en: 'Starts their own business and promotes their own product.',
-      ky: 'Өз бизнесин ачат жана өз продуктусун өзү илгерилетет.',
+      ru: 'Разбирается в цифрах: откуда приходят клиенты и что приносит прибыль.',
+      en: 'Understands the numbers: where customers come from and what brings profit.',
+      ky: 'Сандарды түшүнөт: кардарлар кайдан келет жана эмне киреше алып келет.',
     },
   },
 ]
@@ -223,33 +225,33 @@ export const steps = [
   {
     title: { ru: 'Учёба', en: 'Study', ky: 'Окуу' },
     text: {
-      ru: 'Практические занятия на реальных задачах с первого курса.',
-      en: 'Hands-on classes with real tasks from year one.',
-      ky: 'Биринчи курстан баштап чыныгы тапшырмалар менен практикалык сабактар.',
+      ru: 'Практика с первого семестра: 70% обучения — реальные задачи.',
+      en: 'Practice from the first semester: 70% of the program is real tasks.',
+      ky: 'Биринчи семестрден баштап практика: окуунун 70% — чыныгы тапшырмалар.',
     },
   },
   {
     title: { ru: 'Практика', en: 'Internship', ky: 'Практика' },
     text: {
-      ru: 'Стажировки в компаниях-партнёрах на 3 и 4 курсах.',
-      en: 'Internships at partner companies in years 3 and 4.',
-      ky: '3 жана 4-курстарда өнөктөш компанияларда стажировка.',
+      ru: 'В 4-м семестре — стажировка в компании-партнёре.',
+      en: 'In semester 4, an internship at a partner company.',
+      ky: '4-семестрде өнөктөш компанияда стажировка.',
     },
   },
   {
     title: { ru: 'Портфолио', en: 'Portfolio', ky: 'Портфолио' },
     text: {
-      ru: 'К выпуску у студента 5–10 проектов, которые можно показать работодателю.',
-      en: 'By graduation, each student has 5–10 projects to show employers.',
-      ky: 'Бүтүргөнгө чейин студенттин иш берүүчүгө көрсөтө турган 5–10 долбоору болот.',
+      ru: 'К выпуску у студента есть портфолио кампаний, которое можно показать работодателю.',
+      en: 'By graduation, each student has a campaign portfolio to show employers.',
+      ky: 'Бүтүргөнгө чейин студенттин иш берүүчүгө көрсөтө турган кампаниялар портфолиосу болот.',
     },
   },
   {
     title: { ru: 'Работа', en: 'Job', ky: 'Жумуш' },
     text: {
-      ru: 'Центр карьеры помогает с резюме и знакомит с работодателями.',
-      en: 'The career center helps with CVs and introduces students to employers.',
-      ky: 'Карьера борбору резюме жазууга жардам берет жана иш берүүчүлөр менен тааныштырат.',
+      ru: 'Дипломный проект и Demo Day — шанс познакомиться с будущими работодателями.',
+      en: 'The graduation project and Demo Day are a chance to meet future employers.',
+      ky: 'Дипломдук долбоор жана Demo Day — келечектеги иш берүүчүлөр менен таанышуу мүмкүнчүлүгү.',
     },
   },
 ]
@@ -650,33 +652,33 @@ export const faq = [
   {
     q: { ru: 'Кто может поступить на направление?', en: 'Who can apply to the program?', ky: 'Багытка ким тапшыра алат?' },
     a: {
-      ru: 'Выпускники 9 и 11 классов. Специальной подготовки не нужно — всему научим с нуля.',
-      en: 'Graduates of grades 9 and 11. No special preparation is needed: we will teach you everything from scratch.',
-      ky: '9 жана 11-класстардын бүтүрүүчүлөрү. Атайын даярдык керек эмес — баарын нөлдөн үйрөтөбүз.',
+      ru: 'Выпускники 9 и 11 классов. После 9 класса сначала идёт год общеобразовательных предметов. Специальной подготовки не нужно — всему научим с нуля.',
+      en: 'Graduates of grades 9 and 11. After grade 9, you first take a year of general education subjects. No special preparation is needed: we will teach you everything from scratch.',
+      ky: '9 жана 11-класстардын бүтүрүүчүлөрү. 9-класстан кийин адегенде бир жыл жалпы билим берүүчү предметтер окулат. Атайын даярдык керек эмес — баарын нөлдөн үйрөтөбүз.',
     },
   },
   {
-    q: { ru: 'Нужно ли хорошо знать математику?', en: 'Do I need to be good at math?', ky: 'Математиканы жакшы билүү керекпи?' },
+    q: { ru: 'Сколько длится обучение?', en: 'How long does the program take?', ky: 'Окуу канча убакытка созулат?' },
     a: {
-      ru: 'Базовой школьной математики достаточно. Аналитику и статистику изучаем постепенно и на практике.',
-      en: 'Basic school math is enough. We learn analytics and statistics step by step, through practice.',
-      ky: 'Мектептеги базалык математика жетиштүү. Аналитиканы жана статистиканы акырындап, практикада үйрөнөбүз.',
+      ru: '2 года (4 семестра), очно в Бишкеке. Для поступающих после 9 класса — плюс 1 год.',
+      en: '2 years (4 semesters), full-time in Bishkek. Applicants after grade 9 study 1 more year.',
+      ky: '2 жыл (4 семестр), күндүзгү, Бишкекте. 9-класстан кийин тапшыргандар үчүн — дагы 1 жыл.',
     },
   },
   {
     q: { ru: 'Какой документ я получу?', en: 'What document will I receive?', ky: 'Кандай документ алам?' },
     a: {
-      ru: 'Диплом о среднем профессиональном образовании по направлению «Маркетинг».',
-      en: 'A diploma of secondary vocational education in Marketing.',
-      ky: '«Маркетинг» багыты боюнча орто кесиптик билим жөнүндө диплом.',
+      ru: 'Диплом государственного образца.',
+      en: 'A state-recognized diploma.',
+      ky: 'Мамлекеттик үлгүдөгү диплом.',
     },
   },
   {
     q: { ru: 'Будет ли практика в компаниях?', en: 'Will there be internships at companies?', ky: 'Компанияларда практика болобу?' },
     a: {
-      ru: 'Да. На 3 и 4 курсах студенты проходят практику в компаниях-партнёрах колледжа.',
-      en: 'Yes. In years 3 and 4, students do internships at the college\'s partner companies.',
-      ky: 'Ооба. 3 жана 4-курстарда студенттер колледждин өнөктөш компанияларында практикадан өтүшөт.',
+      ru: 'Да. Практика занимает 70% обучения, а в 4-м семестре — стажировка в компании-партнёре.',
+      en: 'Yes. Practice makes up 70% of the program, and in semester 4 you do an internship at a partner company.',
+      ky: 'Ооба. Практика окуунун 70% түзөт, ал эми 4-семестрде өнөктөш компанияда стажировка өтөсүз.',
     },
   },
   {
@@ -689,15 +691,20 @@ export const faq = [
   },
 ]
 
-// Телефон и email одинаковые на всех языках, поэтому это обычные строки
-// TODO: заменить на реальные данные
+// Контакты с сайта колледжа college.edu.kg.
+// Телефон и ссылки одинаковые на всех языках, поэтому это обычные строки.
 export const contacts = {
   address: {
-    ru: 'г. Бишкек, ул. Примерная, 1 (адрес уточняется)',
-    en: '1 Primernaya St., Bishkek (address to be confirmed)',
-    ky: 'Бишкек ш., Примерная к., 1 (дарек такталууда)',
+    ru: 'Сухэ Батора 23, Бишкек',
+    en: '23 Sukhe-Bator St., Bishkek',
+    ky: 'Сухэ-Батор көчөсү, 23, Бишкек',
   },
-  phone: '+996 000 000 000',
-  email: 'marketing@college.example',
-  hours: { ru: 'Пн–Пт: 9:00–17:00', en: 'Mon–Fri: 9:00–17:00', ky: 'Дш–Жм: 9:00–17:00' },
+  // Адрес для карты Google
+  mapQuery: 'Сухэ Батора 23, Бишкек',
+  phone: '+996 226 14 22 22',
+  social: [
+    { name: 'Instagram', url: 'https://www.instagram.com/engineering.college.la/' },
+    { name: 'Telegram', url: 'https://t.me/+996226142222' },
+    { name: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=996226142222' },
+  ],
 }

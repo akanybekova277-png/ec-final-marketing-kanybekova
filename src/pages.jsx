@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader } from './components.jsx'
+import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader, SocialLinks } from './components.jsx'
 import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
   projectCategories, projects, skills, stats, steps, teachers,
@@ -182,9 +182,9 @@ export function Curriculum() {
       <PageHeader title={t.curriculum.title} text={t.curriculum.text} />
       <section className="section">
         <div className="container timeline">
-          {curriculum.map((c, i) => (
+          {curriculum.map((c) => (
             <div key={c.year.ru} className="timeline-item">
-              <div className="timeline-dot">{i + 1}</div>
+              <div className="timeline-dot">{c.step}</div>
               <div className="card">
                 <div className="timeline-head">
                   <h3>{tr(c.year)}</h3>
@@ -238,11 +238,9 @@ export function Career() {
               <div key={c.title.ru} className="card career-card">
                 <h3>{tr(c.title)}</h3>
                 <p>{tr(c.text)}</p>
-                <div className="salary">{tr(c.salary)}</div>
               </div>
             ))}
           </div>
-          <p className="muted small note">{t.career.salaryNote}</p>
         </div>
       </section>
       <section className="section alt">
@@ -423,8 +421,7 @@ export function Contacts() {
             <ul className="contact-list">
               <li><strong>{t.contacts.address}</strong>{tr(contacts.address)}</li>
               <li><strong>{t.contacts.phone}</strong><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
-              <li><strong>{t.contacts.email}</strong><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-              <li><strong>{t.contacts.hours}</strong>{tr(contacts.hours)}</li>
+              <li><strong>{t.contacts.social}</strong><SocialLinks /></li>
             </ul>
             <Map />
             <h3 className="faq-title">{t.contacts.faqTitle}</h3>

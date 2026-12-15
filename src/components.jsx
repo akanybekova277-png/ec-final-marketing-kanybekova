@@ -119,9 +119,9 @@ function Footer() {
         </div>
         <div>
           <h4>{t.footer.contacts}</h4>
-          <p>{contacts.phone}</p>
-          <p>{contacts.email}</p>
-          <p>{tr(contacts.hours)}</p>
+          <p>{tr(contacts.address)}</p>
+          <a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a>
+          <SocialLinks />
         </div>
       </div>
       <div className="container copyright">© {new Date().getFullYear()} {t.footer.copyright}</div>
@@ -229,12 +229,25 @@ export function Accordion({ items }) {
   )
 }
 
+// Ссылки на соцсети колледжа: используются в подвале и на странице «Контакты».
+// target="_blank" открывает ссылку в новой вкладке, rel — для безопасности.
+export function SocialLinks() {
+  return (
+    <div className="social">
+      {contacts.social.map((s) => (
+        <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>
+      ))}
+    </div>
+  )
+}
+
 export function Map() {
   const { t } = useLang()
-  // TODO: заменить на точный адрес колледжа
+  // encodeURIComponent превращает адрес с пробелами и русскими буквами в безопасную часть ссылки
+  const query = encodeURIComponent(contacts.mapQuery)
   return (
     <iframe
-      src="https://www.google.com/maps?q=Бишкек&output=embed"
+      src={`https://www.google.com/maps?q=${query}&output=embed`}
       title={t.map.title}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
@@ -250,6 +263,7 @@ export function CtaBanner() {
       <div className="container">
         <div className="cta">
           <div>
+            <p className="cta-slogan">{t.cta.slogan}</p>
             <h2>{t.cta.title}</h2>
             <p>{t.cta.text}</p>
           </div>

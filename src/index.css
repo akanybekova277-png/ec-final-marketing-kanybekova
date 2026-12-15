@@ -183,8 +183,6 @@ img { max-width: 100%; }
 /* Карьера */
 .career-card { display: flex; flex-direction: column; }
 .career-card p { flex: 1; color: var(--muted); }
-.salary { font-weight: 800; color: var(--accent-text); margin-top: 12px; }
-.note { margin-top: 20px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: s; }
 .step-num { width: 44px; height: 44px; border-radius: 12px; background: var(--yellow); color: var(--text); display: grid; place-items: center; font-weight: 800; margin-bottom: 14px; }
 
@@ -213,6 +211,8 @@ img { max-width: 100%; }
 .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 .contact-list strong { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 .contact-list a { text-decoration: none; font-weight: 600; }
+/* Соцсети: ссылки в ряд */
+.social { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .form-card { position: sticky; top: 96px; }
 .form-card:hover { transform: none; }
 .field { display: block; margin-bottom: 16px; }
@@ -236,6 +236,7 @@ img { max-width: 100%; }
 }
 .cta h2 { margin-bottom: 0.3em; }
 .cta p { margin: 0; opacity: 0.9; }
+.cta .cta-slogan { color: var(--yellow); opacity: 1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; margin-bottom: 10px; }
 
 .not-found { text-align: center; padding: 120px 0; }
 .not-found h1 { font-size: 6rem; color: var(--primary); margin: 0; }
@@ -248,6 +249,7 @@ img { max-width: 100%; }
 .footer h4 { color: #fff; }
 .footer a { display: block; color: #d6d6d6; text-decoration: none; margin-bottom: 8px; }
 .footer a:hover { color: #fff; }
+.footer .social a { margin-bottom: 0; }
 .footer p { margin-bottom: 8px; }
 .copyright { border-top: 1px solid #4a4a4a; margin-top: 36px; padding-top: 20px; font-size: 0.85rem; color: #a8a8a8; }
 

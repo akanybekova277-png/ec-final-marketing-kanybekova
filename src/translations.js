@@ -19,7 +19,7 @@ export const translations = {
     },
     header: {
       brand: 'Маркетинг',
-      college: 'Инженерный колледж Light Academy',
+      college: 'E|C Engineering College',
       menu: 'Меню',
       language: 'Язык сайта',
     },
@@ -28,7 +28,7 @@ export const translations = {
       sections: 'Разделы',
       students: 'Студентам',
       contacts: 'Контакты',
-      copyright: 'Направление «Маркетинг», Инженерный колледж Light Academy',
+      copyright: 'Направление «Маркетинг», E|C Engineering College (Инженерный колледж Лайт Академия)',
     },
     common: {
       askQuestion: 'Задать вопрос',
@@ -36,6 +36,7 @@ export const translations = {
       readMore: 'Читать →',
     },
     cta: {
+      slogan: 'Высокие цели. Светлое завтра Кыргызстана.',
       title: 'Остались вопросы о поступлении?',
       text: 'Напишите нам — ответим в течение рабочего дня.',
     },
@@ -63,11 +64,11 @@ export const translations = {
       whatText2: 'На направлении «Маркетинг» Инженерного колледжа мы соединяем креатив и точный расчёт. Инженерный подход помогает студентам работать с данными, а творческие задачи — находить нестандартные идеи.',
       summaryTitle: 'Коротко о программе',
       summary: [
-        'Срок обучения — 4 года (после 9 класса) или 3 года (после 11)',
-        'Очная форма обучения',
-        'Практика в компаниях-партнёрах',
-        'Портфолио из реальных проектов',
-        'Диплом о среднем профессиональном образовании',
+        'Срок обучения — 2 года (4 семестра)',
+        'После 9 класса — плюс 1 год общеобразовательных предметов',
+        'Практика — 70% обучения',
+        'Очно, в Бишкеке',
+        'Диплом государственного образца',
       ],
       whyTitle: 'Почему у нас',
       why: [
@@ -79,7 +80,7 @@ export const translations = {
     },
     curriculum: {
       title: 'Учебный план',
-      text: 'Каждый год — новый уровень: от основ до собственного дипломного проекта.',
+      text: 'Четыре семестра: от основ маркетинга до стажировки у партнёра и Demo Day.',
     },
     teachers: {
       title: 'Преподаватели',
@@ -89,7 +90,6 @@ export const translations = {
       title: 'Карьера',
       text: 'Кем можно работать после выпуска и как мы помогаем найти первую работу.',
       professionsTitle: 'Профессии выпускников',
-      salaryNote: 'Зарплаты указаны ориентировочно для начинающих специалистов.',
       pathTitle: 'Путь к первой работе',
     },
     projects: {
@@ -116,8 +116,7 @@ export const translations = {
       howTitle: 'Как с нами связаться',
       address: 'Адрес',
       phone: 'Телефон',
-      email: 'Email',
-      hours: 'Приёмная комиссия',
+      social: 'Соцсети',
       faqTitle: 'Частые вопросы',
       form: {
         title: 'Задать вопрос',
@@ -169,7 +168,7 @@ export const translations = {
     },
     header: {
       brand: 'Marketing',
-      college: 'Light Academy Engineering College',
+      college: 'E|C Engineering College',
       menu: 'Menu',
       language: 'Site language',
     },
@@ -178,7 +177,7 @@ export const translations = {
       sections: 'Sections',
       students: 'For students',
       contacts: 'Contacts',
-      copyright: 'Marketing program, Light Academy Engineering College',
+      copyright: 'Marketing program, E|C Engineering College (Light Academy Engineering College)',
     },
     common: {
       askQuestion: 'Ask a question',
@@ -186,6 +185,7 @@ export const translations = {
       readMore: 'Read →',
     },
     cta: {
+      slogan: 'High goals. A bright future for Kyrgyzstan.',
       title: 'Still have questions about admission?',
       text: 'Write to us and we will reply within one business day.',
     },
@@ -213,11 +213,11 @@ export const translations = {
       whatText2: 'In the Marketing program of the Engineering College we combine creativity with precise calculation. The engineering approach helps students work with data, and creative tasks help them find unusual ideas.',
       summaryTitle: 'The program in brief',
       summary: [
-        'Duration: 4 years (after grade 9) or 3 years (after grade 11)',
-        'Full-time study',
-        'Internships at partner companies',
-        'A portfolio of real projects',
-        'Diploma of secondary vocational education',
+        'Duration: 2 years (4 semesters)',
+        'After grade 9: plus 1 year of general education subjects',
+        'Practice makes up 70% of the program',
+        'Full-time, in Bishkek',
+        'State-recognized diploma',
       ],
       whyTitle: 'Why study with us',
       why: [
@@ -229,7 +229,7 @@ export const translations = {
     },
     curriculum: {
       title: 'Curriculum',
-      text: 'Every year is a new level: from the basics to your own graduation project.',
+      text: 'Four semesters: from marketing fundamentals to an internship at a partner company and Demo Day.',
     },
     teachers: {
       title: 'Teachers',
@@ -239,7 +239,6 @@ export const translations = {
       title: 'Careers',
       text: 'What jobs graduates can do and how we help them find their first job.',
       professionsTitle: 'Graduate professions',
-      salaryNote: 'Salaries are approximate for entry-level specialists.',
       pathTitle: 'The path to your first job',
     },
     projects: {
@@ -266,8 +265,7 @@ export const translations = {
       howTitle: 'How to reach us',
       address: 'Address',
       phone: 'Phone',
-      email: 'Email',
-      hours: 'Admissions office',
+      social: 'Social media',
       faqTitle: 'Frequently asked questions',
       form: {
         title: 'Ask a question',
@@ -319,7 +317,7 @@ export const translations = {
     },
     header: {
       brand: 'Маркетинг',
-      college: 'Light Academy инженердик колледжи',
+      college: 'E|C Engineering College',
       menu: 'Меню',
       language: 'Сайттын тили',
     },
@@ -328,7 +326,7 @@ export const translations = {
       sections: 'Бөлүмдөр',
       students: 'Студенттерге',
       contacts: 'Байланыш',
-      copyright: '«Маркетинг» багыты, Light Academy инженердик колледжи',
+      copyright: '«Маркетинг» багыты, E|C Engineering College (Лайт Академия инженердик колледжи)',
     },
     common: {
       askQuestion: 'Суроо берүү',
@@ -336,6 +334,7 @@ export const translations = {
       readMore: 'Окуу →',
     },
     cta: {
+      slogan: 'Бийик максаттар. Кыргызстандын жаркын келечеги.',
       title: 'Тапшыруу боюнча суроолоруңуз калдыбы?',
       text: 'Бизге жазыңыз — жумуш күнүнүн ичинде жооп беребиз.',
     },
@@ -363,11 +362,11 @@ export const translations = {
       whatText2: 'Инженердик колледждин «Маркетинг» багытында биз чыгармачылык менен так эсепти айкалыштырабыз. Инженердик мамиле студенттерге маалыматтар менен иштөөгө, ал эми чыгармачыл тапшырмалар өзгөчө идеяларды табууга жардам берет.',
       summaryTitle: 'Программа жөнүндө кыскача',
       summary: [
-        'Окуу мөөнөтү — 4 жыл (9-класстан кийин) же 3 жыл (11-класстан кийин)',
-        'Күндүзгү окуу формасы',
-        'Өнөктөш компанияларда практика',
-        'Чыныгы долбоорлордон турган портфолио',
-        'Орто кесиптик билим жөнүндө диплом',
+        'Окуу мөөнөтү — 2 жыл (4 семестр)',
+        '9-класстан кийин — жалпы билим берүүчү предметтер боюнча дагы 1 жыл',
+        'Практика — окуунун 70%',
+        'Күндүзгү, Бишкекте',
+        'Мамлекеттик үлгүдөгү диплом',
       ],
       whyTitle: 'Эмне үчүн биз',
       why: [
@@ -379,7 +378,7 @@ export const translations = {
     },
     curriculum: {
       title: 'Окуу планы',
-      text: 'Ар бир жыл — жаңы деңгээл: негиздерден өзүңдүн дипломдук долбооруңа чейин.',
+      text: 'Төрт семестр: маркетингдин негиздеринен өнөктөш компаниядагы стажировкага жана Demo Day\'ге чейин.',
     },
     teachers: {
       title: 'Мугалимдер',
@@ -389,7 +388,6 @@ export const translations = {
       title: 'Карьера',
       text: 'Бүтүргөндөн кийин ким болуп иштесе болот жана биринчи жумушту табууга кантип жардам беребиз.',
       professionsTitle: 'Бүтүрүүчүлөрдүн кесиптери',
-      salaryNote: 'Айлык акылар башталгыч адистер үчүн болжол менен көрсөтүлгөн.',
       pathTitle: 'Биринчи жумушка жол',
     },
     projects: {
@@ -416,8 +414,7 @@ export const translations = {
       howTitle: 'Биз менен кантип байланышса болот',
       address: 'Дарек',
       phone: 'Телефон',
-      email: 'Email',
-      hours: 'Кабыл алуу комиссиясы',
+      social: 'Социалдык тармактар',
       faqTitle: 'Көп берилүүчү суроолор',
       form: {
         title: 'Суроо берүү',
