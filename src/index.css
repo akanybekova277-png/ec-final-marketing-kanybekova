@@ -189,9 +189,11 @@ img { max-width: 100%; }
 /* Карточки: белые, тонкая рамка, небольшое скругление */
 .card {
   background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 28px; transition: box-shadow 0.2s, border-color 0.2s;
+  padding: 28px;
 }
-.card:hover { box-shadow: var(--shadow); border-color: #d3d7e2; }
+/* Эффект при наведении — только у карточек-ссылок (новости) */
+a.card { transition: box-shadow 0.2s, border-color 0.2s; }
+a.card:hover { box-shadow: var(--shadow); border-color: #d3d7e2; }
 .card p:last-child { margin-bottom: 0; }
 .highlight { background: var(--bg-alt); }
 
