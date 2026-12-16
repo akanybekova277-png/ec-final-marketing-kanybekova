@@ -372,6 +372,50 @@ export function Map() {
   )
 }
 
+// Маскот-рупор на главной: качается, моргает, а фраза в облачке меняется каждые 3 секунды.
+// Это украшение: не кнопка и не ссылка, рисунок скрыт от программ чтения с экрана.
+export function Mascot() {
+  const { t } = useLang()
+  const [index, setIndex] = useState(0) // номер фразы, которая сейчас в облачке
+
+  useEffect(() => {
+    // Каждые 3 секунды берём следующую фразу; после последней — снова первая
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % t.home.mascot.length)
+    }, 3000)
+    // При уходе со страницы останавливаем таймер
+    return () => clearInterval(timer)
+  }, [t])
+
+  return (
+    <div className="mascot">
+      <p className="mascot-bubble">{t.home.mascot[index]}</p>
+      <svg className="mascot-svg" viewBox="0 0 160 120" aria-hidden="true">
+        {/* Три дуги-волны перед раструбом */}
+        <g className="mascot-waves" fill="none" stroke="#ff4f9a" strokeWidth="5" strokeLinecap="round">
+          <path className="wave w1" d="M118 46 q8 14 0 28" />
+          <path className="wave w2" d="M130 36 q13 24 0 48" />
+          <path className="wave w3" d="M142 26 q18 34 0 68" />
+        </g>
+        <g className="mascot-body" stroke="#5b2a86" strokeWidth="4" strokeLinejoin="round">
+          {/* Ручка */}
+          <rect x="36" y="70" width="14" height="30" rx="6" fill="#ff4f9a" />
+          {/* Рупор: узкая часть слева, раструб справа */}
+          <path d="M18 48 L50 48 L104 18 L104 102 L50 72 L18 72 Z" fill="#ff4f9a" />
+          <rect x="10" y="46" width="12" height="28" rx="5" fill="#ff4f9a" />
+          {/* Глаза: моргают за счёт анимации */}
+          <g className="mascot-eyes" fill="#5b2a86" stroke="none">
+            <ellipse cx="66" cy="52" rx="5" ry="7" />
+            <ellipse cx="84" cy="48" rx="5" ry="7" />
+          </g>
+          {/* Улыбка */}
+          <path d="M64 70 q12 12 24 -2" fill="none" strokeLinecap="round" />
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 export function CtaBanner() {
   const { t } = useLang()
   return (

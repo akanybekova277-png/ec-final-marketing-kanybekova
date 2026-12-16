@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Accordion, Counter, CtaBanner, Filter, Map, PageHeader, ContactButtons } from './components.jsx'
+import { Accordion, ContactButtons, Counter, CtaBanner, Filter, Map, Mascot, PageHeader } from './components.jsx'
 import {
   careers, cases, contacts, curriculum, faq, formatDate, news, newsCategories,
   photos, projectCategories, projects, skills, stats, steps, teachers,
@@ -78,6 +78,7 @@ export function Home() {
             <div className="bubble b1" aria-hidden="true">{t.home.bubbles[0]}</div>
             <div className="bubble b2" aria-hidden="true">{t.home.bubbles[1]}</div>
             <div className="bubble b3" aria-hidden="true">{t.home.bubbles[2]}</div>
+            <Mascot />
           </div>
         </div>
       </section>
